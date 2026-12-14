@@ -27,7 +27,10 @@ metadata:
 spec:
   forProvider:
     name: mysql
-    plan: 1x1xCPU-2GB-25GB
+    planBackups: regular
+    planCompute: rdb.standard.2CPU-8GB
+    planNodeCount: 2
+    planStorageGib: 120
     title: mysql
     zone: fi-hel1
 
@@ -45,6 +48,9 @@ metadata:
 spec:
   forProvider:
     name: postgres
-    plan: 1x1xCPU-2GB-25GB
+    planBackups: regular
+    planCompute: rdb.standard.2CPU-8GB
+    planNodeCount: 2
+    planStorageGib: 120
     title: postgres
     zone: fi-hel1

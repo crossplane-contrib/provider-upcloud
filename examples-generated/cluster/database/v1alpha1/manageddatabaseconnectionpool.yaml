@@ -32,7 +32,10 @@ spec:
     maintenanceWindowDow: friday
     maintenanceWindowTime: "10:00:00"
     name: postgres
-    plan: 1x1xCPU-2GB-25GB
+    planBackups: regular
+    planCompute: rdb.standard.2CPU-8GB
+    planNodeCount: 2
+    planStorageGib: 120
     powered: true
     title: postgres
     zone: pl-waw1

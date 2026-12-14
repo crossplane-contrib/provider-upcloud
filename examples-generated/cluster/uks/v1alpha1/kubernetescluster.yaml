@@ -54,6 +54,9 @@ spec:
       dhcp: true
       family: IPv4
     name: example-network
+    routerSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
     zone: de-fra1
 
 ---
@@ -78,6 +81,20 @@ spec:
       matchLabels:
         testing.upbound.io/example-name: example2
     zone: de-fra1
+
+---
+
+apiVersion: network.upcloud.com/v1alpha1
+kind: Router
+metadata:
+  annotations:
+    meta.upbound.io/example-id: uks/v1alpha1/kubernetescluster
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-router
 
 ---
 

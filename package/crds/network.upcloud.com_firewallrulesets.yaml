@@ -77,8 +77,8 @@ spec:
                 properties:
                   defaultDnsRulesEnabled:
                     description: |-
-                      (Boolean) Whether default DNS rules are enabled.
-                      Whether default DNS rules are enabled.
+                      (Boolean) Whether default DNS rules are enabled. Defaults to false.
+                      Whether default DNS rules are enabled. Defaults to `false`.
                     type: boolean
                   description:
                     description: |-
@@ -87,15 +87,15 @@ spec:
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) Whether the ruleset is enabled.
-                      Whether the ruleset is enabled.
+                      (Boolean) Whether the ruleset is enabled. Defaults to true.
+                      Whether the ruleset is enabled. Defaults to `true`.
                     type: boolean
                   labels:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map of String) Ruleset labels as key/value pairs.
-                      Ruleset labels as key/value pairs.
+                      value pairs to classify the firewall ruleset.
+                      User defined key-value pairs to classify the firewall ruleset.
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -150,8 +150,8 @@ spec:
                           type: string
                         enabled:
                           description: |-
-                            (Boolean) Whether the ruleset is enabled.
-                            Whether the rule is enabled.
+                            (Boolean) Whether the ruleset is enabled. Defaults to true.
+                            Whether the rule is enabled. Defaults to `true`.
                           type: boolean
                         family:
                           description: |-
@@ -165,8 +165,8 @@ spec:
                           type: number
                         protocol:
                           description: |-
-                            (String) IP protocol.
-                            IP protocol.
+                            (String) IP protocol. Leave out or set all to match all protocols.
+                            IP protocol. Leave out or set `all` to match all protocols.
                           type: string
                         sourceAddressCidr:
                           description: |-
@@ -211,8 +211,8 @@ spec:
                 properties:
                   defaultDnsRulesEnabled:
                     description: |-
-                      (Boolean) Whether default DNS rules are enabled.
-                      Whether default DNS rules are enabled.
+                      (Boolean) Whether default DNS rules are enabled. Defaults to false.
+                      Whether default DNS rules are enabled. Defaults to `false`.
                     type: boolean
                   description:
                     description: |-
@@ -221,15 +221,15 @@ spec:
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) Whether the ruleset is enabled.
-                      Whether the ruleset is enabled.
+                      (Boolean) Whether the ruleset is enabled. Defaults to true.
+                      Whether the ruleset is enabled. Defaults to `true`.
                     type: boolean
                   labels:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map of String) Ruleset labels as key/value pairs.
-                      Ruleset labels as key/value pairs.
+                      value pairs to classify the firewall ruleset.
+                      User defined key-value pairs to classify the firewall ruleset.
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -284,8 +284,8 @@ spec:
                           type: string
                         enabled:
                           description: |-
-                            (Boolean) Whether the ruleset is enabled.
-                            Whether the rule is enabled.
+                            (Boolean) Whether the ruleset is enabled. Defaults to true.
+                            Whether the rule is enabled. Defaults to `true`.
                           type: boolean
                         family:
                           description: |-
@@ -299,8 +299,8 @@ spec:
                           type: number
                         protocol:
                           description: |-
-                            (String) IP protocol.
-                            IP protocol.
+                            (String) IP protocol. Leave out or set all to match all protocols.
+                            IP protocol. Leave out or set `all` to match all protocols.
                           type: string
                         sourceAddressCidr:
                           description: |-
@@ -433,8 +433,8 @@ spec:
                     type: string
                   defaultDnsRulesEnabled:
                     description: |-
-                      (Boolean) Whether default DNS rules are enabled.
-                      Whether default DNS rules are enabled.
+                      (Boolean) Whether default DNS rules are enabled. Defaults to false.
+                      Whether default DNS rules are enabled. Defaults to `false`.
                     type: boolean
                   description:
                     description: |-
@@ -443,8 +443,8 @@ spec:
                     type: string
                   enabled:
                     description: |-
-                      (Boolean) Whether the ruleset is enabled.
-                      Whether the ruleset is enabled.
+                      (Boolean) Whether the ruleset is enabled. Defaults to true.
+                      Whether the ruleset is enabled. Defaults to `true`.
                     type: boolean
                   id:
                     description: (String) Firewall ruleset UUID.
@@ -453,8 +453,8 @@ spec:
                     additionalProperties:
                       type: string
                     description: |-
-                      (Map of String) Ruleset labels as key/value pairs.
-                      Ruleset labels as key/value pairs.
+                      value pairs to classify the firewall ruleset.
+                      User defined key-value pairs to classify the firewall ruleset.
                     type: object
                     x-kubernetes-map-type: granular
                   name:
@@ -509,8 +509,8 @@ spec:
                           type: string
                         enabled:
                           description: |-
-                            (Boolean) Whether the ruleset is enabled.
-                            Whether the rule is enabled.
+                            (Boolean) Whether the ruleset is enabled. Defaults to true.
+                            Whether the rule is enabled. Defaults to `true`.
                           type: boolean
                         family:
                           description: |-
@@ -529,8 +529,8 @@ spec:
                           type: number
                         protocol:
                           description: |-
-                            (String) IP protocol.
-                            IP protocol.
+                            (String) IP protocol. Leave out or set all to match all protocols.
+                            IP protocol. Leave out or set `all` to match all protocols.
                           type: string
                         sourceAddressCidr:
                           description: |-

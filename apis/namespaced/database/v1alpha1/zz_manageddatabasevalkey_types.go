@@ -435,8 +435,20 @@ type ManagedDatabaseValkeyPropertiesInitParameters struct {
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag *bool `json:"valkeyActivedefrag,omitempty" tf:"valkey_activedefrag,omitempty"`
 
-	// (Number) Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
-	// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// (Number) Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysSamplingPercentage *float64 `json:"valkeyHotkeysSamplingPercentage,omitempty" tf:"valkey_hotkeys_sampling_percentage,omitempty"`
+
+	// K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	ValkeyHotkeysTopK *float64 `json:"valkeyHotkeysTopK,omitempty" tf:"valkey_hotkeys_top_k,omitempty"`
+
+	// (Number) Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysWindowSeconds *float64 `json:"valkeyHotkeysWindowSeconds,omitempty" tf:"valkey_hotkeys_window_seconds,omitempty"`
+
+	// (Number) Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
+	// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	ValkeyIoThreads *float64 `json:"valkeyIoThreads,omitempty" tf:"valkey_io_threads,omitempty"`
 
 	// policy counter decay time in minutes.
@@ -450,6 +462,10 @@ type ManagedDatabaseValkeyPropertiesInitParameters struct {
 	// policy.
 	// Valkey maxmemory-policy.
 	ValkeyMaxmemoryPolicy *string `json:"valkeyMaxmemoryPolicy,omitempty" tf:"valkey_maxmemory_policy,omitempty"`
+
+	// (List of String) Valkey modules. Modules loaded by the service. json is available on all versions, bloom and search require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnabled []*string `json:"valkeyModulesEnabled,omitempty" tf:"valkey_modules_enabled,omitempty"`
 
 	// keyspace-events option.
 	// Set notify-keyspace-events option.
@@ -498,8 +514,8 @@ type ManagedDatabaseValkeyPropertiesMigrationInitParameters struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (String, Sensitive) Password for authentication with the server where to migrate data from.
@@ -537,8 +553,8 @@ type ManagedDatabaseValkeyPropertiesMigrationObservation struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (Number) Port number of the server where to migrate data from.
@@ -576,8 +592,8 @@ type ManagedDatabaseValkeyPropertiesMigrationParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	// +kubebuilder:validation:Optional
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
@@ -668,8 +684,20 @@ type ManagedDatabaseValkeyPropertiesObservation struct {
 	// Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
 	ValkeyActivedefrag *bool `json:"valkeyActivedefrag,omitempty" tf:"valkey_activedefrag,omitempty"`
 
-	// (Number) Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
-	// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// (Number) Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysSamplingPercentage *float64 `json:"valkeyHotkeysSamplingPercentage,omitempty" tf:"valkey_hotkeys_sampling_percentage,omitempty"`
+
+	// K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	ValkeyHotkeysTopK *float64 `json:"valkeyHotkeysTopK,omitempty" tf:"valkey_hotkeys_top_k,omitempty"`
+
+	// (Number) Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	ValkeyHotkeysWindowSeconds *float64 `json:"valkeyHotkeysWindowSeconds,omitempty" tf:"valkey_hotkeys_window_seconds,omitempty"`
+
+	// (Number) Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
+	// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	ValkeyIoThreads *float64 `json:"valkeyIoThreads,omitempty" tf:"valkey_io_threads,omitempty"`
 
 	// policy counter decay time in minutes.
@@ -683,6 +711,10 @@ type ManagedDatabaseValkeyPropertiesObservation struct {
 	// policy.
 	// Valkey maxmemory-policy.
 	ValkeyMaxmemoryPolicy *string `json:"valkeyMaxmemoryPolicy,omitempty" tf:"valkey_maxmemory_policy,omitempty"`
+
+	// (List of String) Valkey modules. Modules loaded by the service. json is available on all versions, bloom and search require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	ValkeyModulesEnabled []*string `json:"valkeyModulesEnabled,omitempty" tf:"valkey_modules_enabled,omitempty"`
 
 	// keyspace-events option.
 	// Set notify-keyspace-events option.
@@ -795,8 +827,23 @@ type ManagedDatabaseValkeyPropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	ValkeyActivedefrag *bool `json:"valkeyActivedefrag,omitempty" tf:"valkey_activedefrag,omitempty"`
 
-	// (Number) Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
-	// Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+	// (Number) Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// +kubebuilder:validation:Optional
+	ValkeyHotkeysSamplingPercentage *float64 `json:"valkeyHotkeysSamplingPercentage,omitempty" tf:"valkey_hotkeys_sampling_percentage,omitempty"`
+
+	// K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	// Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+	// +kubebuilder:validation:Optional
+	ValkeyHotkeysTopK *float64 `json:"valkeyHotkeysTopK,omitempty" tf:"valkey_hotkeys_top_k,omitempty"`
+
+	// (Number) Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when `valkey_hotkeys_top_k` is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+	// +kubebuilder:validation:Optional
+	ValkeyHotkeysWindowSeconds *float64 `json:"valkeyHotkeysWindowSeconds,omitempty" tf:"valkey_hotkeys_window_seconds,omitempty"`
+
+	// (Number) Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
+	// Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
 	// +kubebuilder:validation:Optional
 	ValkeyIoThreads *float64 `json:"valkeyIoThreads,omitempty" tf:"valkey_io_threads,omitempty"`
 
@@ -814,6 +861,11 @@ type ManagedDatabaseValkeyPropertiesParameters struct {
 	// Valkey maxmemory-policy.
 	// +kubebuilder:validation:Optional
 	ValkeyMaxmemoryPolicy *string `json:"valkeyMaxmemoryPolicy,omitempty" tf:"valkey_maxmemory_policy,omitempty"`
+
+	// (List of String) Valkey modules. Modules loaded by the service. json is available on all versions, bloom and search require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	// Valkey modules. Modules loaded by the service. `json` is available on all versions, `bloom` and `search` require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
+	// +kubebuilder:validation:Optional
+	ValkeyModulesEnabled []*string `json:"valkeyModulesEnabled,omitempty" tf:"valkey_modules_enabled,omitempty"`
 
 	// keyspace-events option.
 	// Set notify-keyspace-events option.

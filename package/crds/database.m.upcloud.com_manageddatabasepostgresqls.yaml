@@ -543,8 +543,8 @@ spec:
                             type: string
                           method:
                             description: |-
-                              (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-                              The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+                              (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+                              The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
                             type: string
                           passwordSecretRef:
                             description: |-
@@ -1410,8 +1410,8 @@ spec:
                             type: string
                           method:
                             description: |-
-                              (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-                              The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+                              (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+                              The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
                             type: string
                           passwordSecretRef:
                             description: |-
@@ -2307,8 +2307,8 @@ spec:
                             type: string
                           method:
                             description: |-
-                              (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-                              The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+                              (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+                              The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
                             type: string
                           port:
                             description: |-

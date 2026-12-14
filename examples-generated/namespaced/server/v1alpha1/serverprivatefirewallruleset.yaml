@@ -78,12 +78,13 @@ spec:
     firewallPrivateDefaultIncomingAction: drop
     firewallPrivateDefaultOutgoingAction: accept
     hostname: terraform.example.tld
+    metadata: true
     networkInterface:
     - networkSelector:
         matchLabels:
           testing.upbound.io/example-name: example
       type: private
-    plan: 1xCPU-1GB
+    plan: PREMIUM-1xCPU-1GB
     template:
     - storage: Ubuntu Server 24.04 LTS (Noble Numbat)
     zone: de-fra1

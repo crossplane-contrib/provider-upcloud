@@ -26,6 +26,10 @@ type EndpointObservation struct {
 	// URL for IAM.
 	IAMURL *string `json:"iamUrl,omitempty" tf:"iam_url,omitempty"`
 
+	// website). api endpoints provide S3, IAM and STS access, static-website endpoints serve static websites.
+	// Mode of the endpoint (`api` / `static-website`). `api` endpoints provide S3, IAM and STS access, `static-website` endpoints serve static websites.
+	Mode *string `json:"mode,omitempty" tf:"mode,omitempty"`
+
 	// (String) URL for STS.
 	// URL for STS.
 	StsURL *string `json:"stsUrl,omitempty" tf:"sts_url,omitempty"`

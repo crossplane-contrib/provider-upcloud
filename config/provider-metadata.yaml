@@ -135,7 +135,7 @@ resources:
                           "type": "utility"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "template": [
                         {
                           "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)"
@@ -184,7 +184,7 @@ resources:
             action: (String) Rule action.
             comment: (String) Rule comment.
             created_at: (String) Creation timestamp.
-            default_dns_rules_enabled: (Boolean) Whether default DNS rules are enabled.
+            default_dns_rules_enabled: (Boolean) Whether default DNS rules are enabled. Defaults to false.
             description: (String) Description of the firewall ruleset.
             destination_address_cidr: (String) Destination CIDR block.
             destination_address_end: (String) End of destination IP address range.
@@ -192,15 +192,15 @@ resources:
             destination_port_end: (Number) End of destination port range.
             destination_port_start: (Number) Start of destination port range.
             direction: (String) Traffic direction the rule applies to.
-            enabled: (Boolean) Whether the ruleset is enabled.
+            enabled: (Boolean) Whether the ruleset is enabled. Defaults to true.
             family: (String) Address family.
             icmp_type: (Number) ICMP type number.
             id: (String) Firewall ruleset UUID.
-            labels: (Map of String) Ruleset labels as key/value pairs.
+            labels: (Map of String) User defined key-value pairs to classify the firewall ruleset.
             name: (String) Name of the firewall ruleset.
             position: (Number) Rule position (1-based). Computed from the rule's index in the list.
-            protocol: (String) IP protocol.
-            rules: (Attributes List) Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. (see below for nested schema)
+            protocol: (String) IP protocol. Leave out or set all to match all protocols.
+            rules: (Attributes List) Ordered list of firewall rules. Rules are applied in list order; the position attribute reflects the 1-based index assigned by the API and cannot be configured. If you leave out rules, Terraform deletes all rules in the ruleset, also rules added outside Terraform. (see below for nested schema)
             source_address_cidr: (String) Source CIDR block.
             source_address_end: (String) End of source IP address range.
             source_address_start: (String) Start of source IP address range.
@@ -235,7 +235,7 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "template": [
                         {
                           "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)"
@@ -265,7 +265,7 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "template": [
                         {
                           "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)"
@@ -569,14 +569,8 @@ resources:
                           "family": "IPv4"
                         }
                       ],
-                      "lifecycle": [
-                        {
-                          "ignore_changes": [
-                            "${router}"
-                          ]
-                        }
-                      ],
                       "name": "example-network",
+                      "router": "${upcloud_router.example.id}",
                       "zone": "de-fra1"
                     }
                 upcloud_network.example2: |-
@@ -593,6 +587,10 @@ resources:
                       "router": "${upcloud_router.example2.id}",
                       "zone": "de-fra1"
                     }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
+                    }
                 upcloud_router.example2: |-
                     {
                       "name": "example2-router"
@@ -605,7 +603,7 @@ resources:
                   ],
                   "name": "example2-cluster",
                   "network": "${upcloud_network.example2.id}",
-                  "plan": "prod-md",
+                  "plan": "prod-md-ha",
                   "private_node_groups": true,
                   "zone": "de-fra1"
                 }
@@ -634,14 +632,8 @@ resources:
                           "family": "IPv4"
                         }
                       ],
-                      "lifecycle": [
-                        {
-                          "ignore_changes": [
-                            "${router}"
-                          ]
-                        }
-                      ],
                       "name": "example-network",
+                      "router": "${upcloud_router.example.id}",
                       "zone": "de-fra1"
                     }
                 upcloud_network.example2: |-
@@ -657,6 +649,10 @@ resources:
                       "name": "example2-network",
                       "router": "${upcloud_router.example2.id}",
                       "zone": "de-fra1"
+                    }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
                     }
                 upcloud_router.example2: |-
                     {
@@ -682,35 +678,43 @@ resources:
             storage_encryption: (String) Set default storage encryption strategy for all nodes in the cluster. Valid values are data-at-rest and none.
             upgrade_strategy: will be taken into account.
             upgrade_strategy_type: (String) The upgrade strategy to use when changing the cluster version. If not set, manual strategy will be used by default. When using manual strategy, you must replace the existing node-groups to update them.
-            version: (String) Kubernetes version ID, e.g. 1.31. You can list available version IDs with upctl kubernetes versions.
+            version: (String) Kubernetes version ID, e.g. 1.36. You can list available version IDs with upctl kubernetes versions.
             zone: (String) Zone in which the Kubernetes cluster will be hosted, e.g. de-fra1. You can list available zones with upctl zone list.
         importStatements: []
-    upcloud_kubernetes_node_group:
+    upcloud_kubernetes_cluster_authentication:
         subCategory: Kubernetes
-        description: This resource represents a node group in a Managed Kubernetes https://upcloud.com/products/managed-kubernetes cluster. The node groups are used to define the worker nodes of the cluster.
-        name: upcloud_kubernetes_node_group
-        title: upcloud_kubernetes_node_group Resource - terraform-provider-upcloud
+        description: This resource represents an OIDC authentication issuer configuration of a Managed Kubernetes https://upcloud.com/products/managed-kubernetes cluster. The cluster API server accepts tokens from the configured issuers in addition to the default authentication methods.
+        name: upcloud_kubernetes_cluster_authentication
+        title: upcloud_kubernetes_cluster_authentication Resource - terraform-provider-upcloud
         examples:
-            - name: group
+            - name: example
               manifest: |-
                 {
-                  "cluster": "${resource.upcloud_kubernetes_cluster.example.id}",
-                  "labels": {
-                    "managedBy": "terraform"
-                  },
-                  "name": "medium",
-                  "node_count": 2,
-                  "plan": "2xCPU-4GB",
-                  "taint": [
-                    {
-                      "effect": "NoExecute",
-                      "key": "taintKey",
-                      "value": "taintValue"
+                  "audiences": [
+                    "example-client-id"
+                  ],
+                  "claim_mappings": {
+                    "groups": {
+                      "claim": "groups",
+                      "prefix": "oidc:"
+                    },
+                    "username": {
+                      "claim": "email",
+                      "prefix": "oidc:"
                     }
-                  ]
+                  },
+                  "claim_validation_rules": [
+                    {
+                      "claim": "hd",
+                      "required_value": "example.com"
+                    }
+                  ],
+                  "cluster": "${upcloud_kubernetes_cluster.example.id}",
+                  "issuer_url": "https://accounts.example.com",
+                  "name": "example-issuer"
                 }
               references:
-                cluster: resource.upcloud_kubernetes_cluster.example.id
+                cluster: upcloud_kubernetes_cluster.example.id
               dependencies:
                 upcloud_kubernetes_cluster.example: |-
                     {
@@ -730,15 +734,90 @@ resources:
                           "family": "IPv4"
                         }
                       ],
-                      "lifecycle": [
+                      "name": "example-network",
+                      "router": "${upcloud_router.example.id}",
+                      "zone": "de-fra1"
+                    }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
+                    }
+        argumentDocs:
+            audience_match_policy: (String) Audience match policy. Set to MatchAny to accept a token that has any of the configured audiences. Required if audiences contains multiple values. Leave out to use the default policy.
+            audiences: (List of String) Accepted audiences for tokens from this issuer. By default, the first audience is used as the OIDC client ID in the generated kubeconfigs.
+            certificate_authority: (String) Base64-encoded PEM certificate authority bundle used to validate the TLS certificate of the issuer.
+            claim: (String) JWT claim to use, e.g. email. Requires prefix. Mutually exclusive with expression.
+            claim_mappings: (Attributes) Rules for mapping token claims to Kubernetes user attributes. The API requires the username mapping. (see below for nested schema)
+            claim_validation_rules: (Attributes List) Rules that the token claims need to fulfill for the token to be accepted. Use either claim with required_value or expression with message in each rule. (see below for nested schema)
+            cluster: (String) UUID of the cluster.
+            discovery_url: (String) URL of the OIDC discovery document, e.g. https://accounts.myoidcprovider.com/.well-known/openid-configuration. Use only if the discovery document is not served from the default location under issuer_url.
+            expression: (String) CEL expression producing the attribute value, e.g. claims.email. Mutually exclusive with claim and prefix.
+            extra: (Attributes List) Mappings for extra user attributes. (see below for nested schema)
+            groups: (Attributes) Mapping for the Kubernetes groups. Use either claim with prefix or expression. (see below for nested schema)
+            id: (String) Computed ID of the authentication issuer configuration. This is a combination of the cluster UUID and the configuration name, separated with a /.
+            issuer_url: (String) URL of the OIDC issuer, e.g. https://accounts.myoidcprovider.com.
+            key: (String) Domain-prefixed, lowercase key for the extra attribute, e.g. example.org/foo.
+            message: (String) Message to show when the validation fails.
+            name: (String) Name of the authentication issuer configuration. Needs to be unique within a cluster.
+            prefix: (String) Prefix prepended to the claim's value, e.g. oidc:. Set to an empty string to not use a prefix. Mutually exclusive with expression.
+            required_value: (String) Value that the claim must have, e.g. upcloud.com. Mutually exclusive with expression.
+            uid: (Attributes) Mapping for the Kubernetes user UID. Use either claim or expression. (see below for nested schema)
+            user_validation_rules: (Attributes List) CEL rules that are applied to the final authenticated user. (see below for nested schema)
+            username: (Attributes) Mapping for the Kubernetes username. Use either claim with prefix or expression. (see below for nested schema)
+            value_expression: (String) CEL expression producing the extra attribute value (string or string array), e.g. claims.some_claim.
+        importStatements: []
+    upcloud_kubernetes_node_group:
+        subCategory: Kubernetes
+        description: This resource represents a node group in a Managed Kubernetes https://upcloud.com/products/managed-kubernetes cluster. The node groups are used to define the worker nodes of the cluster.
+        name: upcloud_kubernetes_node_group
+        title: upcloud_kubernetes_node_group Resource - terraform-provider-upcloud
+        examples:
+            - name: group
+              manifest: |-
+                {
+                  "cluster": "${resource.upcloud_kubernetes_cluster.example.id}",
+                  "labels": {
+                    "managedBy": "terraform"
+                  },
+                  "name": "medium",
+                  "node_count": 2,
+                  "plan": "PREMIUM-2xCPU-4GB",
+                  "taint": [
+                    {
+                      "effect": "NoExecute",
+                      "key": "taintKey",
+                      "value": "taintValue"
+                    }
+                  ]
+                }
+              references:
+                cluster: resource.upcloud_kubernetes_cluster.example.id
+              dependencies:
+                upcloud_kubernetes_cluster.example: |-
+                    {
+                      "control_plane_ip_filter": [
+                        "0.0.0.0/0"
+                      ],
+                      "name": "exampleapp",
+                      "network": "${upcloud_network.example.id}",
+                      "zone": "fi-hel2"
+                    }
+                upcloud_network.example: |-
+                    {
+                      "ip_network": [
                         {
-                          "ignore_changes": [
-                            "${router}"
-                          ]
+                          "address": "172.16.1.0/24",
+                          "dhcp": true,
+                          "family": "IPv4"
                         }
                       ],
                       "name": "example-network",
-                      "zone": "de-fra1"
+                      "router": "${upcloud_router.example.id}",
+                      "zone": "fi-hel2"
+                    }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
                     }
             - name: group_gpu
               manifest: |-
@@ -766,7 +845,7 @@ resources:
                       ],
                       "name": "exampleapp",
                       "network": "${upcloud_network.example.id}",
-                      "zone": "de-fra1"
+                      "zone": "fi-hel2"
                     }
                 upcloud_network.example: |-
                     {
@@ -777,15 +856,13 @@ resources:
                           "family": "IPv4"
                         }
                       ],
-                      "lifecycle": [
-                        {
-                          "ignore_changes": [
-                            "${router}"
-                          ]
-                        }
-                      ],
                       "name": "example-network",
-                      "zone": "de-fra1"
+                      "router": "${upcloud_router.example.id}",
+                      "zone": "fi-hel2"
+                    }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
                     }
             - name: group_cloud_native
               manifest: |-
@@ -811,7 +888,7 @@ resources:
                       ],
                       "name": "exampleapp",
                       "network": "${upcloud_network.example.id}",
-                      "zone": "de-fra1"
+                      "zone": "fi-hel2"
                     }
                 upcloud_network.example: |-
                     {
@@ -822,15 +899,13 @@ resources:
                           "family": "IPv4"
                         }
                       ],
-                      "lifecycle": [
-                        {
-                          "ignore_changes": [
-                            "${router}"
-                          ]
-                        }
-                      ],
                       "name": "example-network",
-                      "zone": "de-fra1"
+                      "router": "${upcloud_router.example.id}",
+                      "zone": "fi-hel2"
+                    }
+                upcloud_router.example: |-
+                    {
+                      "name": "example-router"
                     }
         argumentDocs:
             anti_affinity: (Boolean) If set to true, nodes in this group will be placed on separate compute hosts. Please note that anti-affinity policy is considered 'best effort' and enabling it does not fully guarantee that the nodes will end up on different hardware.
@@ -1520,7 +1595,10 @@ resources:
                       "maintenance_window_dow": "friday",
                       "maintenance_window_time": "10:00:00",
                       "name": "postgres",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "powered": true,
                       "title": "postgres",
                       "zone": "pl-waw1"
@@ -1553,14 +1631,20 @@ resources:
                 upcloud_managed_database_mysql.example: |-
                     {
                       "name": "mysql",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "title": "mysql",
                       "zone": "fi-hel1"
                     }
                 upcloud_managed_database_postgresql.example: |-
                     {
                       "name": "postgres",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "title": "postgres",
                       "zone": "fi-hel1"
                     }
@@ -1576,14 +1660,20 @@ resources:
                 upcloud_managed_database_mysql.example: |-
                     {
                       "name": "mysql",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "title": "mysql",
                       "zone": "fi-hel1"
                     }
                 upcloud_managed_database_postgresql.example: |-
                     {
                       "name": "postgres",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "title": "postgres",
                       "zone": "fi-hel1"
                     }
@@ -1652,9 +1742,10 @@ resources:
             automatic_utility_network_ip_filter: (Boolean) Automatic utility network IP Filter. Automatically allow connections from servers in the utility network within the same zone.
             backup_hour: (Number) The hour of day (in UTC) when backup for the service is started. New backup is only started if previous backup has already completed.
             backup_minute: (Number) The minute of an hour when backup for the service is started. New backup is only started if previous backup has already completed.
-            binlog_retention_period: '(Number) The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.'
+            binlog_retention_period: '(Number) The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.'
             clone_from: (String) UUID of an existing managed database to clone the new database from. Changing this forces a new resource to be created. This value is only used on creation and is not read back from the API.
             clone_time: (String) Point in time, in RFC 3339 format (e.g. 2026-01-02T15:04:05Z), from which to clone the data. If not set, the most recent available data is used. Requires clone_from. Changing this forces a new resource to be created.
+            collation_server: (String) The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
             component: (String) Component name.
             components: (Attributes List) Service component information (see below for nested schema)
             connect_timeout: (Number) The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -1665,6 +1756,7 @@ resources:
             enabled: (Boolean) Enable incremental backups. Enable periodic incremental backups. When enabled, full_backup_week_schedule must be set. Incremental backups only store changes since the last backup, making them faster and more storage-efficient than full backups. This is particularly useful for large databases where daily full backups would be too time-consuming or expensive.
             end_markers_in_json: (Boolean) Whether optimizer JSON output such as EXPLAIN FORMAT=JSON adds end markers that repeat a structure's key near its closing bracket, making large JSON structures easier to read.
             eq_range_index_dive_limit: (Number) The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
+            event_scheduler: (String) Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
             family: (String) Network family. Currently only IPv4 is supported.
             full_backup_week_schedule: '(String) Full backup week schedule. Comma-separated list of days of the week when full backups should be created. Valid values: mon, tue, wed, thu, fri, sat, sun.'
             group_concat_max_len: (Number) The maximum permitted result length in bytes for the GROUP_CONCAT() function.
@@ -1676,12 +1768,15 @@ resources:
             innodb_adaptive_hash_index: '(Boolean) Whether InnoDB adaptive hash indexing is enabled. The optimal setting is workload-dependent: it speeds up lookups for some workloads but its internal latch can become a contention point under high concurrency, in which case disabling it can improve throughput.'
             innodb_change_buffer_max_size: (Number) Maximum size for the InnoDB change buffer, as a percentage of the total size of the buffer pool. Default is 25.
             innodb_flush_neighbors: '(Number) Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.'
+            innodb_ft_cache_size: (Number) The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
             innodb_ft_enable_stopword: (Boolean) Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
             innodb_ft_max_token_size: (Number) Maximum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
             innodb_ft_min_token_size: (Number) Minimum length of words that are stored in an InnoDB FULLTEXT index. Changing this parameter will lead to a restart of the MySQL service.
             innodb_ft_num_word_optimize: (Number) Number of words processed during each OPTIMIZE TABLE operation on an InnoDB FULLTEXT index. Default is 2000.
             innodb_ft_result_cache_limit: (Number) Maximum memory in bytes used per query for the InnoDB FULLTEXT search query result cache. Aiven sizes this automatically based on the service plan's memory; setting a value overrides the calculated default.
             innodb_ft_server_stopword_table: (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
+            innodb_ft_sort_pll_degree: (Number) The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+            innodb_ft_total_cache_size: (Number) The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
             innodb_ft_user_stopword_table: (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
             innodb_io_capacity: (Number) The number of I/O operations per second (IOPS) available to InnoDB background tasks, such as flushing pages from the buffer pool and merging data from the change buffer. Set this to a value appropriate for the underlying storage; it must not exceed innodb_io_capacity_max.
             innodb_io_capacity_max: (Number) The maximum number of I/O operations per second (IOPS) that InnoDB background tasks may perform when flushing falls behind. Defaults to twice innodb_io_capacity (minimum 2000). This must be greater than or equal to innodb_io_capacity.
@@ -1696,6 +1791,7 @@ resources:
             innodb_print_all_deadlocks: (Boolean) When enabled, information about all deadlocks in InnoDB user transactions is recorded in the error log. Disabled by default.
             innodb_read_io_threads: (Number) The number of I/O threads for read operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
             innodb_rollback_on_timeout: (Boolean) When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
+            innodb_sort_buffer_size: (Number) The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
             innodb_thread_concurrency: (Number) Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
             innodb_write_io_threads: (Number) The number of I/O threads for write operations in InnoDB. Default is 4. Changing this parameter will lead to a restart of the MySQL service.
             interactive_timeout: (Number) The number of seconds the server waits for activity on an interactive connection before closing it.
@@ -1703,7 +1799,7 @@ resources:
             ip_filter: (List of String) IP filter. Allow incoming connections from CIDR address block, e.g. '10.20.0.0/16'.
             labels: (Map of String) User defined key-value pairs to classify the database.
             log_output: (String) The slow log output destination when slow_query_log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
-            long_query_time: (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+            long_query_time: (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
             lower_case_table_names: (Number) Sets how table and database names are stored and compared. 0 = case-sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
             maintenance_window_dow: (String) Maintenance window day of week. Lower case weekday name (monday, tuesday, ...)
             maintenance_window_time: (String) Maintenance window UTC time in hh:mm:ss format
@@ -1713,7 +1809,7 @@ resources:
             max_heap_table_size: (Number) Limits the size of internal in-memory tables. Also set tmp_table_size. Default is 16777216 (16M).
             max_seeks_for_key: (Number) Limit on the assumed maximum number of index seeks when looking up rows based on a key. Lowering this value causes the optimizer to prefer index lookups over table scans.
             max_user_connections: (Number) The maximum number of simultaneous connections permitted to any single user account. 0, the default, means no per-account limit. Any other value must be at least 10 below max_connections, so that monitoring and your own admin sessions can still connect when an application saturates its own limit. Aiven's replication and management connections are unaffected however low you set this.
-            method: (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+            method: (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
             migration: (Block List) Migrate data from existing server. (see below for nested schema)
             mysql_incremental_backup: (Block List) MySQL incremental backup configuration. (see below for nested schema)
             name: (String) Name of the service. The name is used as a prefix for the logical hostname. Must be unique within an account
@@ -1742,6 +1838,7 @@ resources:
             relay_log_space_limit: (Number) The maximum amount of space in bytes to use for all relay logs while replicating from an external migration source. When the limit is reached, the replication I/O thread stops fetching relay log events until the SQL thread has caught up. Raise this to give a large migration a bigger relay-log budget; ensure the service disk is sized accordingly. The setting applies only on the node replicating from the external source; standby nodes always use the Aiven-managed default (the smaller of 5 GiB and 30% of the service disk), which is also used when this option is left unset. Changing this parameter will lead to a restart of the MySQL service.
             role: (String) Role of the node
             route: (String) Component network route type
+            schema_definition_cache: (Number) The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
             service_host: (String) Hostname to the service instance
             service_log: (Boolean) Service logging. Store logs for the service so that they are available in the HTTP API and console.
             service_password: (String, Sensitive) Primary password to the service instance
@@ -1754,6 +1851,7 @@ resources:
             sql_require_primary_key: (Boolean) Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
             ssl: (Boolean) The server where to migrate data from is secured with SSL.
             state: (String) The current state of the service
+            tablespace_definition_cache: (Number) The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
             termination_protection: (Boolean) If set to true, prevents the managed service from being powered off, or deleted.
             title: (String) Title of the managed database instance
             tmp_table_size: (Number) Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -1973,6 +2071,8 @@ resources:
             scope: (String) The scope of the identity token issued by the IdP. The scope of the identity token issued by the IdP. Optional. Default is openid profile email address phone.
             script_max_compilations_rate: (String) Script max compilation rate - circuit breaker to prevent/minimize OOMs. Script compilation circuit breaker limits the number of inline script compilations within a period of time. Default is use-context.
             search_backpressure: (Block List) Search Backpressure Settings. (see below for nested schema)
+            search_cancel_after_time_interval: (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+            search_default_search_timeout: '(String) Soft timeout for search requests that don''t set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.'
             search_insights_top_queries: (Block List) (see below for nested schema)
             search_max_buckets: (Number) Maximum number of aggregation buckets allowed in a single response. OpenSearch default value is used when this is not defined.
             search_shard_task: (Block List) Search shard settings. (see below for nested schema)
@@ -2170,7 +2270,7 @@ resources:
             max_sync_workers_per_subscription: (Number) Maximum number of synchronization workers per subscription. The default is 2.
             max_wal_senders: (Number) PostgreSQL maximum WAL senders. The default is 20. Changing this parameter causes a service restart.
             max_worker_processes: (Number) Sets the maximum number of background processes that the system can support. The default is 8. Changing this parameter causes a service restart.
-            method: (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+            method: (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
             migration: (Block List) Migrate data from existing server. (see below for nested schema)
             min_pool_size: (Number) Add more server connections to pool if below this number. Improves behavior when usual load comes suddenly back after period of total inactivity. The value is effectively capped at the pool size.
             name: (String) Name of the service. The name is used as a prefix for the logical hostname. Must be unique within an account
@@ -2259,7 +2359,10 @@ resources:
                 upcloud_managed_database_postgresql.example: |-
                     {
                       "name": "postgres",
-                      "plan": "1x1xCPU-2GB-25GB",
+                      "plan_backups": "regular",
+                      "plan_compute": "rdb.standard.2CPU-8GB",
+                      "plan_node_count": 2,
+                      "plan_storage_gib": 120,
                       "title": "postgres",
                       "zone": "fi-hel1"
                     }
@@ -2329,7 +2432,7 @@ resources:
             labels: (Map of String) User defined key-value pairs to classify the database.
             maintenance_window_dow: (String) Maintenance window day of week. Lower case weekday name (monday, tuesday, ...)
             maintenance_window_time: (String) Maintenance window UTC time in hh:mm:ss format
-            method: (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+            method: (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
             migration: (Block List) Migrate data from existing server. (see below for nested schema)
             name: (String) Name of the service. The name is used as a prefix for the logical hostname. Must be unique within an account
             network: (Block Set) Private networks attached to the managed database (see below for nested schema)
@@ -2365,10 +2468,14 @@ resources:
             valkey_active_defrag_threshold_lower: (Number) Active defrag minimum fragmentation percentage. Minimum percentage of fragmentation before active defragmentation starts. Only takes effect when valkey_activedefrag is enabled.
             valkey_active_expire_effort: (Number) Active expire effort. Valkey reclaims expired keys both when accessed and in the background. The background process scans for expired keys to free memory. Increasing the active-expire-effort setting (default 1, max 10) uses more CPU to reclaim expired keys faster, reducing memory usage but potentially increasing latency.
             valkey_activedefrag: (Boolean) Active memory defragmentation. Enable active memory defragmentation. When enabled, Valkey relocates objects off sparsely-used memory pages to reduce fragmentation and return memory to the operating system. Defragmentation runs on the main thread and consumes CPU, so it may increase latency under load.
-            valkey_io_threads: (Number) Valkey IO thread count. Set Valkey IO thread count. Changing this will cause a restart of the Valkey service.
+            valkey_hotkeys_sampling_percentage: (Number) Hot key detection sampling percentage. Percentage of key accesses sampled for hot key detection. Lower values reduce overhead at the cost of accuracy. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+            valkey_hotkeys_top_k: (Number) Hot key detection top-K. Number of hottest keys to track and report with the HOTKEYS GET command. 0 disables hot key detection. Requires Valkey 9.2 or later.
+            valkey_hotkeys_window_seconds: (Number) Hot key detection window. Length of the hot key reporting window in seconds. HOTKEYS GET reports the last completed window. Only takes effect when valkey_hotkeys_top_k is above 0. Defaults to 1. Requires Valkey 9.2 or later.
+            valkey_io_threads: (Number) Valkey IO thread count. Set Valkey IO thread count. On Valkey 9.0 and later, changes are applied without a restart. On Valkey 8.1, changing this replaces the service nodes.
             valkey_lfu_decay_time: (Number) LFU maxmemory-policy counter decay time in minutes.
             valkey_lfu_log_factor: (Number) Counter logarithm factor for volatile-lfu and allkeys-lfu maxmemory-policies.
             valkey_maxmemory_policy: (String) Valkey maxmemory-policy.
+            valkey_modules_enabled: (List of String) Valkey modules. Modules loaded by the service. json is available on all versions, bloom and search require Valkey 9 or later. Removing a module that still holds data is rejected. Changing the list replaces the service nodes.
             valkey_notify_keyspace_events: (String) Set notify-keyspace-events option.
             valkey_number_of_databases: (Number) Number of Valkey databases. Set number of Valkey databases. Changing this will cause a restart of the Valkey service.
             valkey_persistence: '(String) Valkey persistence. Controls whether Valkey writes RDB dumps to disk. With rdb, RDB dumps are written for backups on the backup schedule and, if frequent_snapshots is enabled, every 10 minutes so the service can recover recent data after a restart. With off, no RDB dumps are written at all: backups and forking are unavailable, frequent_snapshots and backup_hour/backup_minute have no effect, and all data is lost if the service restarts or is powered off.'
@@ -2431,6 +2538,7 @@ resources:
             iam_url: (String) URL for IAM.
             id: (String) The UUID of the managed object storage instance.
             labels: (Map of String) User defined key-value pairs to classify the managed object storage.
+            mode: (String) Mode of the endpoint (api / static-website). api endpoints provide S3, IAM and STS access, static-website endpoints serve static websites.
             name: (String) Name of the Managed Object Storage service. Must be unique within account.
             network: (Block Set) Attached networks from where object storage can be used. Private networks must reside in object storage region. To gain access from multiple private networks that might reside in different zones, create the networks and a corresponding router for each network. (see below for nested schema)
             operational_state: (String) Operational state of the Managed Object Storage service.
@@ -2849,7 +2957,7 @@ resources:
                       "type": "public"
                     }
                   ],
-                  "plan": "1xCPU-1GB",
+                  "plan": "PREMIUM-1xCPU-1GB",
                   "template": [
                     {
                       "backup_rule": [
@@ -3014,13 +3122,14 @@ resources:
                       "firewall_private_default_incoming_action": "drop",
                       "firewall_private_default_outgoing_action": "accept",
                       "hostname": "terraform.example.tld",
+                      "metadata": true,
                       "network_interface": [
                         {
                           "network": "${upcloud_network.example.id}",
                           "type": "private"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "template": [
                         {
                           "storage": "Ubuntu Server 24.04 LTS (Noble Numbat)"
@@ -3059,10 +3168,10 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"
@@ -3091,21 +3200,21 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"
                     }
-            - name: example_storage_backup
+            - name: example_storage_http_import
               manifest: |-
                 {
                   "import": [
                     {
                       "source": "http_import",
-                      "source_location": "http://dl-cdn.alpinelinux.org/alpine/v3.12/releases/x86/alpine-standard-3.12.0-x86.iso"
+                      "source_location": "http://dl-cdn.alpinelinux.org/alpine/v3.24/releases/x86/alpine-standard-3.24.4-x86.iso"
                     }
                   ],
                   "size": 10,
@@ -3122,15 +3231,15 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"
                     }
-            - name: example_storage_backup
+            - name: example_storage_direct_upload
               manifest: |-
                 {
                   "import": [
@@ -3154,10 +3263,10 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"
@@ -3184,15 +3293,15 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"
                     }
-            - name: example_storage
+            - name: example_storage_attached
               manifest: |-
                 {
                   "size": 20,
@@ -3209,10 +3318,10 @@ resources:
                           "type": "public"
                         }
                       ],
-                      "plan": "1xCPU-1GB",
+                      "plan": "PREMIUM-1xCPU-1GB",
                       "storage_devices": [
                         {
-                          "storage": "${upcloud_storage.example_storage[0].id}"
+                          "storage": "${upcloud_storage.example_storage_attached.id}"
                         }
                       ],
                       "zone": "fi-hel1"

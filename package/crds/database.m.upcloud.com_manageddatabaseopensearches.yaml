@@ -1073,6 +1073,16 @@ spec:
                                 type: number
                             type: object
                         type: object
+                      searchCancelAfterTimeInterval:
+                        description: |-
+                          (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                          Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                        type: string
+                      searchDefaultSearchTimeout:
+                        description: |-
+                          (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                          Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                        type: string
                       searchInsightsTopQueries:
                         description: (Block List) (see below for nested schema)
                         properties:
@@ -2373,6 +2383,16 @@ spec:
                                 type: number
                             type: object
                         type: object
+                      searchCancelAfterTimeInterval:
+                        description: |-
+                          (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                          Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                        type: string
+                      searchDefaultSearchTimeout:
+                        description: |-
+                          (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                          Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                        type: string
                       searchInsightsTopQueries:
                         description: (Block List) (see below for nested schema)
                         properties:
@@ -3707,6 +3727,16 @@ spec:
                                 type: number
                             type: object
                         type: object
+                      searchCancelAfterTimeInterval:
+                        description: |-
+                          (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                          Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+                        type: string
+                      searchDefaultSearchTimeout:
+                        description: |-
+                          (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                          Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+                        type: string
                       searchInsightsTopQueries:
                         description: (Block List) (see below for nested schema)
                         properties:
