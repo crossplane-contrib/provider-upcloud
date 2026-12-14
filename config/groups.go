@@ -87,6 +87,7 @@ var GroupMap = map[string]GroupKindCalculator{
 	"upcloud_storage_template":       KnownGroupKind("storage", "StorageTemplate"),
 
 	// uks
-	"upcloud_kubernetes_cluster":    KnownGroupKind("uks", "KubernetesCluster"),
-	"upcloud_kubernetes_node_group": KnownGroupKind("uks", "KubernetesNodeGroup"),
+	"upcloud_kubernetes_cluster":                KnownGroupKind("uks", "KubernetesCluster"),
+	"upcloud_kubernetes_cluster_authentication": KnownGroupKind("uks", "KubernetesClusterAuthentication"),
+	"upcloud_kubernetes_node_group":             KnownGroupKind("uks", "KubernetesNodeGroup"),
 }

@@ -58,6 +58,56 @@ func (mg *KubernetesCluster) SetWriteConnectionSecretToReference(r *xpv2.SecretR
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this KubernetesNodeGroup.
 func (mg *KubernetesNodeGroup) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)

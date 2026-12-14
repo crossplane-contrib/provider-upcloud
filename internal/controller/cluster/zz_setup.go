@@ -56,6 +56,7 @@ import (
 	storagebackup "github.com/crossplane-contrib/provider-upcloud/internal/controller/cluster/storage/storagebackup"
 	storagetemplate "github.com/crossplane-contrib/provider-upcloud/internal/controller/cluster/storage/storagetemplate"
 	kubernetescluster "github.com/crossplane-contrib/provider-upcloud/internal/controller/cluster/uks/kubernetescluster"
+	kubernetesclusterauthentication "github.com/crossplane-contrib/provider-upcloud/internal/controller/cluster/uks/kubernetesclusterauthentication"
 	kubernetesnodegroup "github.com/crossplane-contrib/provider-upcloud/internal/controller/cluster/uks/kubernetesnodegroup"
 )
 
@@ -110,6 +111,7 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		storagebackup.Setup,
 		storagetemplate.Setup,
 		kubernetescluster.Setup,
+		kubernetesclusterauthentication.Setup,
 		kubernetesnodegroup.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -170,6 +172,7 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		storagebackup.SetupGated,
 		storagetemplate.SetupGated,
 		kubernetescluster.SetupGated,
+		kubernetesclusterauthentication.SetupGated,
 		kubernetesnodegroup.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
@@ -229,6 +232,7 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		storagebackup.SetupWebhookWithManager,
 		storagetemplate.SetupWebhookWithManager,
 		kubernetescluster.SetupWebhookWithManager,
+		kubernetesclusterauthentication.SetupWebhookWithManager,
 		kubernetesnodegroup.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {

@@ -42,4 +42,10 @@ func Configure(p *config.Provider) {
 			TerraformName: "upcloud_kubernetes_cluster",
 		}
 	})
+
+	p.AddResourceConfigurator("upcloud_kubernetes_cluster_authentication", func(r *config.Resource) {
+		r.References["cluster"] = config.Reference{
+			TerraformName: "upcloud_kubernetes_cluster",
+		}
+	})
 }
