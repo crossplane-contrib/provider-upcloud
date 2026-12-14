@@ -10,4 +10,7 @@ package v1alpha1
 func (tr *KubernetesCluster) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *KubernetesClusterAuthentication) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *KubernetesNodeGroup) Hub() {}

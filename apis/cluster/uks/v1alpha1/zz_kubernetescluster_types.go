@@ -83,8 +83,8 @@ type KubernetesClusterInitParameters struct {
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType *string `json:"upgradeStrategyType,omitempty" tf:"upgrade_strategy_type,omitempty"`
 
-	// (String) Kubernetes version ID, e.g. 1.31. You can list available version IDs with upctl kubernetes versions.
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// (String) Kubernetes version ID, e.g. 1.36. You can list available version IDs with upctl kubernetes versions.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	// Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -152,8 +152,8 @@ type KubernetesClusterObservation struct {
 	// The upgrade strategy to use when changing the cluster `version`. If not set, `manual` strategy will be used by default. When using `manual` strategy, you must replace the existing node-groups to update them.
 	UpgradeStrategyType *string `json:"upgradeStrategyType,omitempty" tf:"upgrade_strategy_type,omitempty"`
 
-	// (String) Kubernetes version ID, e.g. 1.31. You can list available version IDs with upctl kubernetes versions.
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// (String) Kubernetes version ID, e.g. 1.36. You can list available version IDs with upctl kubernetes versions.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	// Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
 	Version *string `json:"version,omitempty" tf:"version,omitempty"`
@@ -221,8 +221,8 @@ type KubernetesClusterParameters struct {
 	// +kubebuilder:validation:Optional
 	UpgradeStrategyType *string `json:"upgradeStrategyType,omitempty" tf:"upgrade_strategy_type,omitempty"`
 
-	// (String) Kubernetes version ID, e.g. 1.31. You can list available version IDs with upctl kubernetes versions.
-	// Kubernetes version ID, e.g. `1.31`. You can list available version IDs with `upctl kubernetes versions`.
+	// (String) Kubernetes version ID, e.g. 1.36. You can list available version IDs with upctl kubernetes versions.
+	// Kubernetes version ID, e.g. `1.36`. You can list available version IDs with `upctl kubernetes versions`.
 	//
 	// Note that when changing the cluster version, `upgrade_strategy` will be taken into account.
 	// +kubebuilder:validation:Optional

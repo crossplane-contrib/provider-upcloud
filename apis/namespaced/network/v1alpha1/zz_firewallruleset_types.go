@@ -15,20 +15,20 @@ import (
 
 type FirewallRulesetInitParameters struct {
 
-	// (Boolean) Whether default DNS rules are enabled.
-	// Whether default DNS rules are enabled.
+	// (Boolean) Whether default DNS rules are enabled. Defaults to false.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDNSRulesEnabled *bool `json:"defaultDnsRulesEnabled,omitempty" tf:"default_dns_rules_enabled,omitempty"`
 
 	// (String) Description of the firewall ruleset.
 	// Description of the firewall ruleset.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the ruleset is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Map of String) Ruleset labels as key/value pairs.
-	// Ruleset labels as key/value pairs.
+	// value pairs to classify the firewall ruleset.
+	// User defined key-value pairs to classify the firewall ruleset.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -46,23 +46,23 @@ type FirewallRulesetObservation struct {
 	// Creation timestamp.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// (Boolean) Whether default DNS rules are enabled.
-	// Whether default DNS rules are enabled.
+	// (Boolean) Whether default DNS rules are enabled. Defaults to false.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	DefaultDNSRulesEnabled *bool `json:"defaultDnsRulesEnabled,omitempty" tf:"default_dns_rules_enabled,omitempty"`
 
 	// (String) Description of the firewall ruleset.
 	// Description of the firewall ruleset.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the ruleset is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
 	// (String) Firewall ruleset UUID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Map of String) Ruleset labels as key/value pairs.
-	// Ruleset labels as key/value pairs.
+	// value pairs to classify the firewall ruleset.
+	// User defined key-value pairs to classify the firewall ruleset.
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
 
@@ -84,8 +84,8 @@ type FirewallRulesetObservation struct {
 
 type FirewallRulesetParameters struct {
 
-	// (Boolean) Whether default DNS rules are enabled.
-	// Whether default DNS rules are enabled.
+	// (Boolean) Whether default DNS rules are enabled. Defaults to false.
+	// Whether default DNS rules are enabled. Defaults to `false`.
 	// +kubebuilder:validation:Optional
 	DefaultDNSRulesEnabled *bool `json:"defaultDnsRulesEnabled,omitempty" tf:"default_dns_rules_enabled,omitempty"`
 
@@ -94,13 +94,13 @@ type FirewallRulesetParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the ruleset is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the ruleset is enabled. Defaults to `true`.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Map of String) Ruleset labels as key/value pairs.
-	// Ruleset labels as key/value pairs.
+	// value pairs to classify the firewall ruleset.
+	// User defined key-value pairs to classify the firewall ruleset.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Labels map[string]*string `json:"labels,omitempty" tf:"labels,omitempty"`
@@ -149,8 +149,8 @@ type RulesInitParameters struct {
 	// Traffic direction the rule applies to.
 	Direction *string `json:"direction,omitempty" tf:"direction,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the rule is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the rule is enabled. Defaults to `true`.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
 	// (String) Address family.
@@ -161,8 +161,8 @@ type RulesInitParameters struct {
 	// ICMP type number.
 	IcmpType *float64 `json:"icmpType,omitempty" tf:"icmp_type,omitempty"`
 
-	// (String) IP protocol.
-	// IP protocol.
+	// (String) IP protocol. Leave out or set all to match all protocols.
+	// IP protocol. Leave out or set `all` to match all protocols.
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
 	// (String) Source CIDR block.
@@ -220,8 +220,8 @@ type RulesObservation struct {
 	// Traffic direction the rule applies to.
 	Direction *string `json:"direction,omitempty" tf:"direction,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the rule is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the rule is enabled. Defaults to `true`.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
 	// (String) Address family.
@@ -236,8 +236,8 @@ type RulesObservation struct {
 	// Rule position (1-based). Computed from the rule's index in the list.
 	Position *float64 `json:"position,omitempty" tf:"position,omitempty"`
 
-	// (String) IP protocol.
-	// IP protocol.
+	// (String) IP protocol. Leave out or set all to match all protocols.
+	// IP protocol. Leave out or set `all` to match all protocols.
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 
 	// (String) Source CIDR block.
@@ -303,8 +303,8 @@ type RulesParameters struct {
 	// +kubebuilder:validation:Optional
 	Direction *string `json:"direction" tf:"direction,omitempty"`
 
-	// (Boolean) Whether the ruleset is enabled.
-	// Whether the rule is enabled.
+	// (Boolean) Whether the ruleset is enabled. Defaults to true.
+	// Whether the rule is enabled. Defaults to `true`.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
@@ -318,8 +318,8 @@ type RulesParameters struct {
 	// +kubebuilder:validation:Optional
 	IcmpType *float64 `json:"icmpType,omitempty" tf:"icmp_type,omitempty"`
 
-	// (String) IP protocol.
-	// IP protocol.
+	// (String) IP protocol. Leave out or set all to match all protocols.
+	// IP protocol. Leave out or set `all` to match all protocols.
 	// +kubebuilder:validation:Optional
 	Protocol *string `json:"protocol,omitempty" tf:"protocol,omitempty"`
 

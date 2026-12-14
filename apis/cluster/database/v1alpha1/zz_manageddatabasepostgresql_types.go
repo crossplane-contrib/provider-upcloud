@@ -1947,8 +1947,8 @@ type PropertiesMigrationInitParameters struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (String, Sensitive) Password for authentication with the server where to migrate data from.
@@ -1986,8 +1986,8 @@ type PropertiesMigrationObservation struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (Number) Port number of the server where to migrate data from.
@@ -2025,8 +2025,8 @@ type PropertiesMigrationParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	// +kubebuilder:validation:Optional
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 

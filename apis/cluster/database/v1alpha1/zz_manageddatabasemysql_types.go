@@ -343,8 +343,8 @@ type MigrationInitParameters struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (String, Sensitive) Password for authentication with the server where to migrate data from.
@@ -390,8 +390,8 @@ type MigrationObservation struct {
 	// Comma-separated list of database roles, which should be ignored during migration (supported by PostgreSQL only at the moment).
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
 	// (Number) Port number of the server where to migrate data from.
@@ -438,8 +438,8 @@ type MigrationParameters struct {
 	// +kubebuilder:validation:Optional
 	IgnoreRoles *string `json:"ignoreRoles,omitempty" tf:"ignore_roles,omitempty"`
 
-	// (String) The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
-	// The migration method to be used (currently supported only by Redis, Dragonfly, MySQL and PostgreSQL service types).
+	// (String) The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
+	// The migration method to be used (currently supported only by Redis, MySQL and PostgreSQL service types).
 	// +kubebuilder:validation:Optional
 	Method *string `json:"method,omitempty" tf:"method,omitempty"`
 
@@ -631,8 +631,12 @@ type PropertiesInitParameters struct {
 	BackupMinute *float64 `json:"backupMinute,omitempty" tf:"backup_minute,omitempty"`
 
 	// traffic window rather than dropping it drastically in one step.
-	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	BinlogRetentionPeriod *float64 `json:"binlogRetentionPeriod,omitempty" tf:"binlog_retention_period,omitempty"`
+
+	// (String) The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	CollationServer *string `json:"collationServer,omitempty" tf:"collation_server,omitempty"`
 
 	// (Number) The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
 	// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -653,6 +657,10 @@ type PropertiesInitParameters struct {
 	// (Number) The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	// The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	EqRangeIndexDiveLimit *float64 `json:"eqRangeIndexDiveLimit,omitempty" tf:"eq_range_index_dive_limit,omitempty"`
+
+	// enabled on the new primary. Default is ON.
+	// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	EventScheduler *string `json:"eventScheduler,omitempty" tf:"event_scheduler,omitempty"`
 
 	// (Number) The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
@@ -678,6 +686,10 @@ type PropertiesInitParameters struct {
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors *float64 `json:"innodbFlushNeighbors,omitempty" tf:"innodb_flush_neighbors,omitempty"`
 
+	// (Number) The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtCacheSize *float64 `json:"innodbFtCacheSize,omitempty" tf:"innodb_ft_cache_size,omitempty"`
+
 	// (Boolean) Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	InnodbFtEnableStopword *bool `json:"innodbFtEnableStopword,omitempty" tf:"innodb_ft_enable_stopword,omitempty"`
@@ -701,6 +713,14 @@ type PropertiesInitParameters struct {
 	// (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	InnodbFtServerStopwordTable *string `json:"innodbFtServerStopwordTable,omitempty" tf:"innodb_ft_server_stopword_table,omitempty"`
+
+	// (Number) The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtSortPllDegree *float64 `json:"innodbFtSortPllDegree,omitempty" tf:"innodb_ft_sort_pll_degree,omitempty"`
+
+	// (Number) The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtTotalCacheSize *float64 `json:"innodbFtTotalCacheSize,omitempty" tf:"innodb_ft_total_cache_size,omitempty"`
 
 	// (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -758,6 +778,10 @@ type PropertiesInitParameters struct {
 	// When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
 	InnodbRollbackOnTimeout *bool `json:"innodbRollbackOnTimeout,omitempty" tf:"innodb_rollback_on_timeout,omitempty"`
 
+	// (Number) The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	InnodbSortBufferSize *float64 `json:"innodbSortBufferSize,omitempty" tf:"innodb_sort_buffer_size,omitempty"`
+
 	// no limit).
 	// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 	InnodbThreadConcurrency *float64 `json:"innodbThreadConcurrency,omitempty" tf:"innodb_thread_concurrency,omitempty"`
@@ -778,8 +802,8 @@ type PropertiesInitParameters struct {
 	// The slow log output destination when slow_query_log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
 	LogOutput *string `json:"logOutput,omitempty" tf:"log_output,omitempty"`
 
-	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
-	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
+	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	LongQueryTime *float64 `json:"longQueryTime,omitempty" tf:"long_query_time,omitempty"`
 
 	// sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
@@ -866,6 +890,10 @@ type PropertiesInitParameters struct {
 	// Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 	SQLRequirePrimaryKey *bool `json:"sqlRequirePrimaryKey,omitempty" tf:"sql_require_primary_key,omitempty"`
 
+	// (Number) The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	SchemaDefinitionCache *float64 `json:"schemaDefinitionCache,omitempty" tf:"schema_definition_cache,omitempty"`
+
 	// (Boolean) Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	// Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog *bool `json:"serviceLog,omitempty" tf:"service_log,omitempty"`
@@ -877,6 +905,10 @@ type PropertiesInitParameters struct {
 	// (Number) Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
 	// Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
 	SortBufferSize *float64 `json:"sortBufferSize,omitempty" tf:"sort_buffer_size,omitempty"`
+
+	// (Number) The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	TablespaceDefinitionCache *float64 `json:"tablespaceDefinitionCache,omitempty" tf:"tablespace_definition_cache,omitempty"`
 
 	// memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
 	// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -918,8 +950,12 @@ type PropertiesObservation struct {
 	BackupMinute *float64 `json:"backupMinute,omitempty" tf:"backup_minute,omitempty"`
 
 	// traffic window rather than dropping it drastically in one step.
-	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	BinlogRetentionPeriod *float64 `json:"binlogRetentionPeriod,omitempty" tf:"binlog_retention_period,omitempty"`
+
+	// (String) The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	CollationServer *string `json:"collationServer,omitempty" tf:"collation_server,omitempty"`
 
 	// (Number) The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
 	// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -940,6 +976,10 @@ type PropertiesObservation struct {
 	// (Number) The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	// The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	EqRangeIndexDiveLimit *float64 `json:"eqRangeIndexDiveLimit,omitempty" tf:"eq_range_index_dive_limit,omitempty"`
+
+	// enabled on the new primary. Default is ON.
+	// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	EventScheduler *string `json:"eventScheduler,omitempty" tf:"event_scheduler,omitempty"`
 
 	// (Number) The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
@@ -965,6 +1005,10 @@ type PropertiesObservation struct {
 	// Specifies whether flushing a page from the InnoDB buffer pool also flushes other dirty pages in the same extent (default is 1): 0 - dirty pages in the same extent are not flushed, 1 - flush contiguous dirty pages in the same extent, 2 - flush dirty pages in the same extent.
 	InnodbFlushNeighbors *float64 `json:"innodbFlushNeighbors,omitempty" tf:"innodb_flush_neighbors,omitempty"`
 
+	// (Number) The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtCacheSize *float64 `json:"innodbFtCacheSize,omitempty" tf:"innodb_ft_cache_size,omitempty"`
+
 	// (Boolean) Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	InnodbFtEnableStopword *bool `json:"innodbFtEnableStopword,omitempty" tf:"innodb_ft_enable_stopword,omitempty"`
@@ -988,6 +1032,14 @@ type PropertiesObservation struct {
 	// (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	InnodbFtServerStopwordTable *string `json:"innodbFtServerStopwordTable,omitempty" tf:"innodb_ft_server_stopword_table,omitempty"`
+
+	// (Number) The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtSortPllDegree *float64 `json:"innodbFtSortPllDegree,omitempty" tf:"innodb_ft_sort_pll_degree,omitempty"`
+
+	// (Number) The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	InnodbFtTotalCacheSize *float64 `json:"innodbFtTotalCacheSize,omitempty" tf:"innodb_ft_total_cache_size,omitempty"`
 
 	// (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -1045,6 +1097,10 @@ type PropertiesObservation struct {
 	// When enabled a transaction timeout causes InnoDB to abort and roll back the entire transaction. Changing this parameter will lead to a restart of the MySQL service.
 	InnodbRollbackOnTimeout *bool `json:"innodbRollbackOnTimeout,omitempty" tf:"innodb_rollback_on_timeout,omitempty"`
 
+	// (Number) The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	InnodbSortBufferSize *float64 `json:"innodbSortBufferSize,omitempty" tf:"innodb_sort_buffer_size,omitempty"`
+
 	// no limit).
 	// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 	InnodbThreadConcurrency *float64 `json:"innodbThreadConcurrency,omitempty" tf:"innodb_thread_concurrency,omitempty"`
@@ -1065,8 +1121,8 @@ type PropertiesObservation struct {
 	// The slow log output destination when slow_query_log is ON. To enable MySQL AI Insights, choose INSIGHTS. To use MySQL AI Insights and the mysql.slow_log table at the same time, choose INSIGHTS,TABLE. To only use the mysql.slow_log table, choose TABLE. To silence slow logs, choose NONE.
 	LogOutput *string `json:"logOutput,omitempty" tf:"log_output,omitempty"`
 
-	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
-	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
+	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	LongQueryTime *float64 `json:"longQueryTime,omitempty" tf:"long_query_time,omitempty"`
 
 	// sensitive (default), 1 = names stored lowercase, comparisons are case-insensitive. This option can only be set when creating the service and cannot be changed later. See https://dev.mysql.com/doc/refman/8.0/en/identifier-case-sensitivity.html for details.
@@ -1153,6 +1209,10 @@ type PropertiesObservation struct {
 	// Require primary key to be defined for new tables or old tables modified with ALTER TABLE and fail if missing. It is recommended to always have primary keys because various functionality may break if any large table is missing them.
 	SQLRequirePrimaryKey *bool `json:"sqlRequirePrimaryKey,omitempty" tf:"sql_require_primary_key,omitempty"`
 
+	// (Number) The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	SchemaDefinitionCache *float64 `json:"schemaDefinitionCache,omitempty" tf:"schema_definition_cache,omitempty"`
+
 	// (Boolean) Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	// Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	ServiceLog *bool `json:"serviceLog,omitempty" tf:"service_log,omitempty"`
@@ -1164,6 +1224,10 @@ type PropertiesObservation struct {
 	// (Number) Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
 	// Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
 	SortBufferSize *float64 `json:"sortBufferSize,omitempty" tf:"sort_buffer_size,omitempty"`
+
+	// (Number) The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	TablespaceDefinitionCache *float64 `json:"tablespaceDefinitionCache,omitempty" tf:"tablespace_definition_cache,omitempty"`
 
 	// memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
 	// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
@@ -1215,9 +1279,14 @@ type PropertiesParameters struct {
 	BackupMinute *float64 `json:"backupMinute,omitempty" tf:"backup_minute,omitempty"`
 
 	// traffic window rather than dropping it drastically in one step.
-	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
+	// The minimum amount of time in seconds to keep binlog entries before deletion. This may be extended for services that require binlog entries for longer than the default for example if using the MySQL Debezium Kafka connector. By default, the longest retention you can set is 86400 seconds (24 hours). To keep binary logs for longer, up to 1814400 seconds (21 days), contact Aiven support. If the service has enough disk space for the additional binary logs, Aiven raises the limit for the whole project. Warning: reducing this value can make a large batch of binary logs eligible for purge at once. Depending on the volume, this can sometimes stall the MySQL commit path and block writes until the purge completes. To stay on the safe side, prefer lowering the value gradually in small decrements during a low-traffic window rather than dropping it drastically in one step.
 	// +kubebuilder:validation:Optional
 	BinlogRetentionPeriod *float64 `json:"binlogRetentionPeriod,omitempty" tf:"binlog_retention_period,omitempty"`
+
+	// (String) The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	// The default collation for databases created without one, which their new tables then inherit. Only collations of the utf8mb4 character set are accepted. Databases Aiven creates, defaultdb and those added through the API or Console, keep utf8mb4_0900_ai_ci. Changing it leaves existing databases as they are. A change applies to new connections at once. After the next server restart, for example at maintenance, an upgrade, a plan change or a node replacement, sessions reset with COM_RESET_CONNECTION also compare strings with this collation, which a change without a restart does not do. Every 0900 collation except utf8mb4_0900_ai_ci has an id above 255, so after that restart MySQL announces a wrong character set to connecting clients. Clients that take their character set from the server, such as PHP mysqli and PDO without a charset option and MySQL Connector/NET (MySql.Data) without CharSet, must then set utf8mb4 themselves. Default is utf8mb4_0900_ai_ci.
+	// +kubebuilder:validation:Optional
+	CollationServer *string `json:"collationServer,omitempty" tf:"collation_server,omitempty"`
 
 	// (Number) The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
 	// The number of seconds that the mysqld server waits for a connect packet before responding with Bad handshake.
@@ -1243,6 +1312,11 @@ type PropertiesParameters struct {
 	// The number of equality ranges in a query at or above which the optimizer switches from index dives to index statistics when estimating the number of qualifying rows. 0 means always use index dives. Default is 200.
 	// +kubebuilder:validation:Optional
 	EqRangeIndexDiveLimit *float64 `json:"eqRangeIndexDiveLimit,omitempty" tf:"eq_range_index_dive_limit,omitempty"`
+
+	// enabled on the new primary. Default is ON.
+	// Whether the event scheduler runs the events created with CREATE EVENT. Set OFF to stop every event on the service without dropping it, and ON to start them again. A change applies at once, without a restart. Events take effect only on the primary node. After a failover, they are re-enabled on the new primary. Default is ON.
+	// +kubebuilder:validation:Optional
+	EventScheduler *string `json:"eventScheduler,omitempty" tf:"event_scheduler,omitempty"`
 
 	// (Number) The maximum permitted result length in bytes for the GROUP_CONCAT() function.
 	// The maximum permitted result length in bytes for the GROUP_CONCAT() function.
@@ -1274,6 +1348,11 @@ type PropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	InnodbFlushNeighbors *float64 `json:"innodbFlushNeighbors,omitempty" tf:"innodb_flush_neighbors,omitempty"`
 
+	// (Number) The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the InnoDB FULLTEXT index cache for each table. Pending index updates are flushed to disk when the cache reaches this limit. innodb_ft_total_cache_size controls the combined cache limit for all tables. Default is 8000000. Changing this parameter will lead to a restart of the MySQL service.
+	// +kubebuilder:validation:Optional
+	InnodbFtCacheSize *float64 `json:"innodbFtCacheSize,omitempty" tf:"innodb_ft_cache_size,omitempty"`
+
 	// (Boolean) Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	// Whether stopword processing is applied when creating or rebuilding an InnoDB FULLTEXT index. Enabled by default.
 	// +kubebuilder:validation:Optional
@@ -1303,6 +1382,16 @@ type PropertiesParameters struct {
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for all InnoDB tables.
 	// +kubebuilder:validation:Optional
 	InnodbFtServerStopwordTable *string `json:"innodbFtServerStopwordTable,omitempty" tf:"innodb_ft_server_stopword_table,omitempty"`
+
+	// (Number) The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	// The number of parallel threads used to tokenize and index text when building an InnoDB FULLTEXT index. Default is 2. Changing this parameter will lead to a restart of the MySQL service.
+	// +kubebuilder:validation:Optional
+	InnodbFtSortPllDegree *float64 `json:"innodbFtSortPllDegree,omitempty" tf:"innodb_ft_sort_pll_degree,omitempty"`
+
+	// (Number) The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	// The combined memory limit in bytes for InnoDB FULLTEXT index caches across all tables. When an index operation reaches this limit, InnoDB forces cached index updates to disk to reduce memory usage. Values above 5% of plan RAM are rejected. Changing this parameter will lead to a restart of the MySQL service.
+	// +kubebuilder:validation:Optional
+	InnodbFtTotalCacheSize *float64 `json:"innodbFtTotalCacheSize,omitempty" tf:"innodb_ft_total_cache_size,omitempty"`
 
 	// (String) This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
 	// This option is used to specify your own InnoDB FULLTEXT index stopword list for specific InnoDB tables.
@@ -1374,6 +1463,11 @@ type PropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	InnodbRollbackOnTimeout *bool `json:"innodbRollbackOnTimeout,omitempty" tf:"innodb_rollback_on_timeout,omitempty"`
 
+	// (Number) The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	// The size in bytes of the sort buffer used when creating InnoDB indexes. Also controls the read and write buffer sizes for the temporary log used during online DDL operations. Default is 1048576 (1 MiB). Changing this parameter will lead to a restart of the MySQL service.
+	// +kubebuilder:validation:Optional
+	InnodbSortBufferSize *float64 `json:"innodbSortBufferSize,omitempty" tf:"innodb_sort_buffer_size,omitempty"`
+
 	// no limit).
 	// Defines the maximum number of threads permitted inside of InnoDB. Default is 0 (infinite concurrency - no limit).
 	// +kubebuilder:validation:Optional
@@ -1399,8 +1493,8 @@ type PropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	LogOutput *string `json:"logOutput,omitempty" tf:"log_output,omitempty"`
 
-	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
-	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute.
+	// (Number) The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
+	// The slow_query_logs work as SQL statements that take more than long_query_time seconds to execute. Requests to set this below 0.05 seconds are rejected. Lower values log almost every statement, which can fill the disk, and AI Insights ignores queries under 50 ms.
 	// +kubebuilder:validation:Optional
 	LongQueryTime *float64 `json:"longQueryTime,omitempty" tf:"long_query_time,omitempty"`
 
@@ -1509,6 +1603,11 @@ type PropertiesParameters struct {
 	// +kubebuilder:validation:Optional
 	SQLRequirePrimaryKey *bool `json:"sqlRequirePrimaryKey,omitempty" tf:"sql_require_primary_key,omitempty"`
 
+	// (Number) The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	// The number of schema definition objects the data dictionary object cache can hold. Raise it above the number of schemas on the service to keep their definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own schemas, so a high value costs nothing extra on a service with few schemas. Default is 256.
+	// +kubebuilder:validation:Optional
+	SchemaDefinitionCache *float64 `json:"schemaDefinitionCache,omitempty" tf:"schema_definition_cache,omitempty"`
+
 	// (Boolean) Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	// Service logging. Store logs for the service so that they are available in the HTTP API and console.
 	// +kubebuilder:validation:Optional
@@ -1523,6 +1622,11 @@ type PropertiesParameters struct {
 	// Sort buffer size in bytes for ORDER BY optimization. Default is 262144 (256K). Requests above 2% of the RAM provided by your service plan are rejected, because the buffer is allocated per session and its cost multiplies with the connection count.
 	// +kubebuilder:validation:Optional
 	SortBufferSize *float64 `json:"sortBufferSize,omitempty" tf:"sort_buffer_size,omitempty"`
+
+	// (Number) The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	// The number of tablespace definition objects the data dictionary object cache can hold. Each InnoDB table stored in its own file is a separate tablespace, so raise it above the number of tables on the service to keep their tablespace definitions in memory. Each cached definition uses a small amount of memory, and the cache never holds more than the service's own tables, so a high value costs nothing extra on a service with few tables. Default is 256.
+	// +kubebuilder:validation:Optional
+	TablespaceDefinitionCache *float64 `json:"tablespaceDefinitionCache,omitempty" tf:"tablespace_definition_cache,omitempty"`
 
 	// memory tables. Also set max_heap_table_size. Default is 16777216 (16M).
 	// Limits the size of internal in-memory tables. Also set max_heap_table_size. Default is 16777216 (16M).

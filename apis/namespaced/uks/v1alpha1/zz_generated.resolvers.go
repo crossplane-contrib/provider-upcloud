@@ -68,6 +68,38 @@ func (mg *KubernetesCluster) ResolveReferences( // ResolveReferences of this Kub
 	return nil
 }
 
+// ResolveReferences of this KubernetesClusterAuthentication.
+func (mg *KubernetesClusterAuthentication) ResolveReferences(ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+	{
+		m, l, err = apisresolver.GetManagedResource("uks.m.upcloud.com", "v1alpha1", "KubernetesCluster", "KubernetesClusterList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+
+		rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+			CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Cluster),
+			Extract:      reference.ExternalName(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.ClusterRef,
+			Selector:     mg.Spec.ForProvider.ClusterSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Cluster")
+	}
+	mg.Spec.ForProvider.Cluster = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.ClusterRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this KubernetesNodeGroup.
 func (mg *KubernetesNodeGroup) ResolveReferences(ctx context.Context, c client.Reader) error {
 	var m xpresource.Managed

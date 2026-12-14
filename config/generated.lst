@@ -9,6 +9,7 @@
 "upcloud_gateway_connection",
 "upcloud_gateway_connection_tunnel",
 "upcloud_kubernetes_cluster",
+"upcloud_kubernetes_cluster_authentication",
 "upcloud_kubernetes_node_group",
 "upcloud_loadbalancer",
 "upcloud_loadbalancer_backend",

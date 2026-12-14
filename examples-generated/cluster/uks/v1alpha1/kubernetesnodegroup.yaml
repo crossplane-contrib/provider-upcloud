@@ -14,7 +14,7 @@ spec:
     labels:
       managedBy: terraform
     nodeCount: 2
-    plan: 2xCPU-4GB
+    plan: PREMIUM-2xCPU-4GB
     taint:
     - effect: NoExecute
       key: taintKey
@@ -38,7 +38,7 @@ spec:
     networkSelector:
       matchLabels:
         testing.upbound.io/example-name: example
-    zone: de-fra1
+    zone: fi-hel2
 
 ---
 
@@ -57,4 +57,21 @@ spec:
       dhcp: true
       family: IPv4
     name: example-network
-    zone: de-fra1
+    routerSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    zone: fi-hel2
+
+---
+
+apiVersion: network.upcloud.com/v1alpha1
+kind: Router
+metadata:
+  annotations:
+    meta.upbound.io/example-id: uks/v1alpha1/kubernetesnodegroup
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-router

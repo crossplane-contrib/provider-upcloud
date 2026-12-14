@@ -13,7 +13,7 @@ import (
 
 // terraformPluginSDKExternalNameConfigs contains all external name
 // configurations for the resources the UpCloud Terraform provider still
-// implements with terraform-plugin-sdk/v2 (as of v5.49.1 only
+// implements with terraform-plugin-sdk/v2 (as of v5.50.1 only
 // upcloud_gateway_connection and upcloud_gateway_connection_tunnel). A
 // resource listed here is generated with the in-process SDK client and needs
 // the SDK provider meta configured in internal/clients.
@@ -87,8 +87,9 @@ var terraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	"upcloud_storage_template":       config.IdentifierFromProvider,
 
 	// uks
-	"upcloud_kubernetes_cluster":    config.IdentifierFromProvider,
-	"upcloud_kubernetes_node_group": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cluster }}/{{ .external_name }}"),
+	"upcloud_kubernetes_cluster":                config.IdentifierFromProvider,
+	"upcloud_kubernetes_cluster_authentication": config.TemplatedStringAsIdentifier("name", "{{ .parameters.cluster }}/{{ .external_name }}"),
+	"upcloud_kubernetes_node_group":             config.TemplatedStringAsIdentifier("name", "{{ .parameters.cluster }}/{{ .external_name }}"),
 }
 
 // managedObjectStorageUserAccessKey returns the external name configuration

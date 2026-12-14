@@ -1278,6 +1278,14 @@ type ManagedDatabaseOpensearchPropertiesInitParameters struct {
 	// Search Backpressure Settings.
 	SearchBackpressure *SearchBackpressureInitParameters `json:"searchBackpressure,omitempty" tf:"search_backpressure,omitempty"`
 
+	// (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	SearchCancelAfterTimeInterval *string `json:"searchCancelAfterTimeInterval,omitempty" tf:"search_cancel_after_time_interval,omitempty"`
+
+	// (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	SearchDefaultSearchTimeout *string `json:"searchDefaultSearchTimeout,omitempty" tf:"search_default_search_timeout,omitempty"`
+
 	// (Block List) (see below for nested schema)
 	SearchInsightsTopQueries *SearchInsightsTopQueriesInitParameters `json:"searchInsightsTopQueries,omitempty" tf:"search_insights_top_queries,omitempty"`
 
@@ -1620,6 +1628,14 @@ type ManagedDatabaseOpensearchPropertiesObservation struct {
 	// (Block List) Search Backpressure Settings. (see below for nested schema)
 	// Search Backpressure Settings.
 	SearchBackpressure *SearchBackpressureObservation `json:"searchBackpressure,omitempty" tf:"search_backpressure,omitempty"`
+
+	// (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	SearchCancelAfterTimeInterval *string `json:"searchCancelAfterTimeInterval,omitempty" tf:"search_cancel_after_time_interval,omitempty"`
+
+	// (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	SearchDefaultSearchTimeout *string `json:"searchDefaultSearchTimeout,omitempty" tf:"search_default_search_timeout,omitempty"`
 
 	// (Block List) (see below for nested schema)
 	SearchInsightsTopQueries *SearchInsightsTopQueriesObservation `json:"searchInsightsTopQueries,omitempty" tf:"search_insights_top_queries,omitempty"`
@@ -2037,6 +2053,16 @@ type ManagedDatabaseOpensearchPropertiesParameters struct {
 	// Search Backpressure Settings.
 	// +kubebuilder:validation:Optional
 	SearchBackpressure *SearchBackpressureParameters `json:"searchBackpressure,omitempty" tf:"search_backpressure,omitempty"`
+
+	// (String) Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	// Hard limit for search requests. When it is reached, the search task is cancelled and the request fails. OpenSearch default value is used when this is not defined.
+	// +kubebuilder:validation:Optional
+	SearchCancelAfterTimeInterval *string `json:"searchCancelAfterTimeInterval,omitempty" tf:"search_cancel_after_time_interval,omitempty"`
+
+	// (String) Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with timed_out: true, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	// Soft timeout for search requests that don't set their own timeout. When it is reached, the search returns partial results with `timed_out: true`, and the search task keeps running unless it is cancelled. OpenSearch default value is used when this is not defined.
+	// +kubebuilder:validation:Optional
+	SearchDefaultSearchTimeout *string `json:"searchDefaultSearchTimeout,omitempty" tf:"search_default_search_timeout,omitempty"`
 
 	// (Block List) (see below for nested schema)
 	// +kubebuilder:validation:Optional

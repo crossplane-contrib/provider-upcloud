@@ -41,6 +41,11 @@ func (in *EndpointObservation) DeepCopyInto(out *EndpointObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Mode != nil {
+		in, out := &in.Mode, &out.Mode
+		*out = new(string)
+		**out = **in
+	}
 	if in.StsURL != nil {
 		in, out := &in.StsURL, &out.StsURL
 		*out = new(string)

@@ -20,7 +20,7 @@ spec:
     metadata: true
     networkInterface:
     - type: public
-    plan: 1xCPU-1GB
+    plan: PREMIUM-1xCPU-1GB
     template:
     - backupRule:
       - interval: daily

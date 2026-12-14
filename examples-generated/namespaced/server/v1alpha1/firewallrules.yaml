@@ -43,7 +43,7 @@ spec:
     metadata: true
     networkInterface:
     - type: utility
-    plan: 1xCPU-1GB
+    plan: PREMIUM-1xCPU-1GB
     template:
     - storage: Ubuntu Server 24.04 LTS (Noble Numbat)
     zone: de-fra1

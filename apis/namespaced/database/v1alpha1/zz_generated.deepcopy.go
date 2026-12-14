@@ -3169,6 +3169,16 @@ func (in *ManagedDatabaseOpensearchPropertiesInitParameters) DeepCopyInto(out *M
 		*out = new(SearchBackpressureInitParameters)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.SearchCancelAfterTimeInterval != nil {
+		in, out := &in.SearchCancelAfterTimeInterval, &out.SearchCancelAfterTimeInterval
+		*out = new(string)
+		**out = **in
+	}
+	if in.SearchDefaultSearchTimeout != nil {
+		in, out := &in.SearchDefaultSearchTimeout, &out.SearchDefaultSearchTimeout
+		*out = new(string)
+		**out = **in
+	}
 	if in.SearchInsightsTopQueries != nil {
 		in, out := &in.SearchInsightsTopQueries, &out.SearchInsightsTopQueries
 		*out = new(SearchInsightsTopQueriesInitParameters)
@@ -3649,6 +3659,16 @@ func (in *ManagedDatabaseOpensearchPropertiesObservation) DeepCopyInto(out *Mana
 		in, out := &in.SearchBackpressure, &out.SearchBackpressure
 		*out = new(SearchBackpressureObservation)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.SearchCancelAfterTimeInterval != nil {
+		in, out := &in.SearchCancelAfterTimeInterval, &out.SearchCancelAfterTimeInterval
+		*out = new(string)
+		**out = **in
+	}
+	if in.SearchDefaultSearchTimeout != nil {
+		in, out := &in.SearchDefaultSearchTimeout, &out.SearchDefaultSearchTimeout
+		*out = new(string)
+		**out = **in
 	}
 	if in.SearchInsightsTopQueries != nil {
 		in, out := &in.SearchInsightsTopQueries, &out.SearchInsightsTopQueries
@@ -4135,6 +4155,16 @@ func (in *ManagedDatabaseOpensearchPropertiesParameters) DeepCopyInto(out *Manag
 		in, out := &in.SearchBackpressure, &out.SearchBackpressure
 		*out = new(SearchBackpressureParameters)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.SearchCancelAfterTimeInterval != nil {
+		in, out := &in.SearchCancelAfterTimeInterval, &out.SearchCancelAfterTimeInterval
+		*out = new(string)
+		**out = **in
+	}
+	if in.SearchDefaultSearchTimeout != nil {
+		in, out := &in.SearchDefaultSearchTimeout, &out.SearchDefaultSearchTimeout
+		*out = new(string)
+		**out = **in
 	}
 	if in.SearchInsightsTopQueries != nil {
 		in, out := &in.SearchInsightsTopQueries, &out.SearchInsightsTopQueries
@@ -7323,6 +7353,21 @@ func (in *ManagedDatabaseValkeyPropertiesInitParameters) DeepCopyInto(out *Manag
 		*out = new(bool)
 		**out = **in
 	}
+	if in.ValkeyHotkeysSamplingPercentage != nil {
+		in, out := &in.ValkeyHotkeysSamplingPercentage, &out.ValkeyHotkeysSamplingPercentage
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysTopK != nil {
+		in, out := &in.ValkeyHotkeysTopK, &out.ValkeyHotkeysTopK
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysWindowSeconds != nil {
+		in, out := &in.ValkeyHotkeysWindowSeconds, &out.ValkeyHotkeysWindowSeconds
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ValkeyIoThreads != nil {
 		in, out := &in.ValkeyIoThreads, &out.ValkeyIoThreads
 		*out = new(float64)
@@ -7342,6 +7387,17 @@ func (in *ManagedDatabaseValkeyPropertiesInitParameters) DeepCopyInto(out *Manag
 		in, out := &in.ValkeyMaxmemoryPolicy, &out.ValkeyMaxmemoryPolicy
 		*out = new(string)
 		**out = **in
+	}
+	if in.ValkeyModulesEnabled != nil {
+		in, out := &in.ValkeyModulesEnabled, &out.ValkeyModulesEnabled
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.ValkeyNotifyKeyspaceEvents != nil {
 		in, out := &in.ValkeyNotifyKeyspaceEvents, &out.ValkeyNotifyKeyspaceEvents
@@ -7654,6 +7710,21 @@ func (in *ManagedDatabaseValkeyPropertiesObservation) DeepCopyInto(out *ManagedD
 		*out = new(bool)
 		**out = **in
 	}
+	if in.ValkeyHotkeysSamplingPercentage != nil {
+		in, out := &in.ValkeyHotkeysSamplingPercentage, &out.ValkeyHotkeysSamplingPercentage
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysTopK != nil {
+		in, out := &in.ValkeyHotkeysTopK, &out.ValkeyHotkeysTopK
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysWindowSeconds != nil {
+		in, out := &in.ValkeyHotkeysWindowSeconds, &out.ValkeyHotkeysWindowSeconds
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ValkeyIoThreads != nil {
 		in, out := &in.ValkeyIoThreads, &out.ValkeyIoThreads
 		*out = new(float64)
@@ -7673,6 +7744,17 @@ func (in *ManagedDatabaseValkeyPropertiesObservation) DeepCopyInto(out *ManagedD
 		in, out := &in.ValkeyMaxmemoryPolicy, &out.ValkeyMaxmemoryPolicy
 		*out = new(string)
 		**out = **in
+	}
+	if in.ValkeyModulesEnabled != nil {
+		in, out := &in.ValkeyModulesEnabled, &out.ValkeyModulesEnabled
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.ValkeyNotifyKeyspaceEvents != nil {
 		in, out := &in.ValkeyNotifyKeyspaceEvents, &out.ValkeyNotifyKeyspaceEvents
@@ -7810,6 +7892,21 @@ func (in *ManagedDatabaseValkeyPropertiesParameters) DeepCopyInto(out *ManagedDa
 		*out = new(bool)
 		**out = **in
 	}
+	if in.ValkeyHotkeysSamplingPercentage != nil {
+		in, out := &in.ValkeyHotkeysSamplingPercentage, &out.ValkeyHotkeysSamplingPercentage
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysTopK != nil {
+		in, out := &in.ValkeyHotkeysTopK, &out.ValkeyHotkeysTopK
+		*out = new(float64)
+		**out = **in
+	}
+	if in.ValkeyHotkeysWindowSeconds != nil {
+		in, out := &in.ValkeyHotkeysWindowSeconds, &out.ValkeyHotkeysWindowSeconds
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ValkeyIoThreads != nil {
 		in, out := &in.ValkeyIoThreads, &out.ValkeyIoThreads
 		*out = new(float64)
@@ -7829,6 +7926,17 @@ func (in *ManagedDatabaseValkeyPropertiesParameters) DeepCopyInto(out *ManagedDa
 		in, out := &in.ValkeyMaxmemoryPolicy, &out.ValkeyMaxmemoryPolicy
 		*out = new(string)
 		**out = **in
+	}
+	if in.ValkeyModulesEnabled != nil {
+		in, out := &in.ValkeyModulesEnabled, &out.ValkeyModulesEnabled
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.ValkeyNotifyKeyspaceEvents != nil {
 		in, out := &in.ValkeyNotifyKeyspaceEvents, &out.ValkeyNotifyKeyspaceEvents
@@ -9882,6 +9990,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 		*out = new(float64)
 		**out = **in
 	}
+	if in.CollationServer != nil {
+		in, out := &in.CollationServer, &out.CollationServer
+		*out = new(string)
+		**out = **in
+	}
 	if in.ConnectTimeout != nil {
 		in, out := &in.ConnectTimeout, &out.ConnectTimeout
 		*out = new(float64)
@@ -9905,6 +10018,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 	if in.EqRangeIndexDiveLimit != nil {
 		in, out := &in.EqRangeIndexDiveLimit, &out.EqRangeIndexDiveLimit
 		*out = new(float64)
+		**out = **in
+	}
+	if in.EventScheduler != nil {
+		in, out := &in.EventScheduler, &out.EventScheduler
+		*out = new(string)
 		**out = **in
 	}
 	if in.GroupConcatMaxLen != nil {
@@ -9943,6 +10061,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 		*out = new(float64)
 		**out = **in
 	}
+	if in.InnodbFtCacheSize != nil {
+		in, out := &in.InnodbFtCacheSize, &out.InnodbFtCacheSize
+		*out = new(float64)
+		**out = **in
+	}
 	if in.InnodbFtEnableStopword != nil {
 		in, out := &in.InnodbFtEnableStopword, &out.InnodbFtEnableStopword
 		*out = new(bool)
@@ -9971,6 +10094,16 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 	if in.InnodbFtServerStopwordTable != nil {
 		in, out := &in.InnodbFtServerStopwordTable, &out.InnodbFtServerStopwordTable
 		*out = new(string)
+		**out = **in
+	}
+	if in.InnodbFtSortPllDegree != nil {
+		in, out := &in.InnodbFtSortPllDegree, &out.InnodbFtSortPllDegree
+		*out = new(float64)
+		**out = **in
+	}
+	if in.InnodbFtTotalCacheSize != nil {
+		in, out := &in.InnodbFtTotalCacheSize, &out.InnodbFtTotalCacheSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbFtUserStopwordTable != nil {
@@ -10041,6 +10174,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 	if in.InnodbRollbackOnTimeout != nil {
 		in, out := &in.InnodbRollbackOnTimeout, &out.InnodbRollbackOnTimeout
 		*out = new(bool)
+		**out = **in
+	}
+	if in.InnodbSortBufferSize != nil {
+		in, out := &in.InnodbSortBufferSize, &out.InnodbSortBufferSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbThreadConcurrency != nil {
@@ -10178,6 +10316,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 		*out = new(bool)
 		**out = **in
 	}
+	if in.SchemaDefinitionCache != nil {
+		in, out := &in.SchemaDefinitionCache, &out.SchemaDefinitionCache
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ServiceLog != nil {
 		in, out := &in.ServiceLog, &out.ServiceLog
 		*out = new(bool)
@@ -10190,6 +10333,11 @@ func (in *PropertiesInitParameters) DeepCopyInto(out *PropertiesInitParameters) 
 	}
 	if in.SortBufferSize != nil {
 		in, out := &in.SortBufferSize, &out.SortBufferSize
+		*out = new(float64)
+		**out = **in
+	}
+	if in.TablespaceDefinitionCache != nil {
+		in, out := &in.TablespaceDefinitionCache, &out.TablespaceDefinitionCache
 		*out = new(float64)
 		**out = **in
 	}
@@ -10433,6 +10581,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.CollationServer != nil {
+		in, out := &in.CollationServer, &out.CollationServer
+		*out = new(string)
+		**out = **in
+	}
 	if in.ConnectTimeout != nil {
 		in, out := &in.ConnectTimeout, &out.ConnectTimeout
 		*out = new(float64)
@@ -10456,6 +10609,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 	if in.EqRangeIndexDiveLimit != nil {
 		in, out := &in.EqRangeIndexDiveLimit, &out.EqRangeIndexDiveLimit
 		*out = new(float64)
+		**out = **in
+	}
+	if in.EventScheduler != nil {
+		in, out := &in.EventScheduler, &out.EventScheduler
+		*out = new(string)
 		**out = **in
 	}
 	if in.GroupConcatMaxLen != nil {
@@ -10494,6 +10652,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.InnodbFtCacheSize != nil {
+		in, out := &in.InnodbFtCacheSize, &out.InnodbFtCacheSize
+		*out = new(float64)
+		**out = **in
+	}
 	if in.InnodbFtEnableStopword != nil {
 		in, out := &in.InnodbFtEnableStopword, &out.InnodbFtEnableStopword
 		*out = new(bool)
@@ -10522,6 +10685,16 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 	if in.InnodbFtServerStopwordTable != nil {
 		in, out := &in.InnodbFtServerStopwordTable, &out.InnodbFtServerStopwordTable
 		*out = new(string)
+		**out = **in
+	}
+	if in.InnodbFtSortPllDegree != nil {
+		in, out := &in.InnodbFtSortPllDegree, &out.InnodbFtSortPllDegree
+		*out = new(float64)
+		**out = **in
+	}
+	if in.InnodbFtTotalCacheSize != nil {
+		in, out := &in.InnodbFtTotalCacheSize, &out.InnodbFtTotalCacheSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbFtUserStopwordTable != nil {
@@ -10592,6 +10765,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 	if in.InnodbRollbackOnTimeout != nil {
 		in, out := &in.InnodbRollbackOnTimeout, &out.InnodbRollbackOnTimeout
 		*out = new(bool)
+		**out = **in
+	}
+	if in.InnodbSortBufferSize != nil {
+		in, out := &in.InnodbSortBufferSize, &out.InnodbSortBufferSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbThreadConcurrency != nil {
@@ -10729,6 +10907,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.SchemaDefinitionCache != nil {
+		in, out := &in.SchemaDefinitionCache, &out.SchemaDefinitionCache
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ServiceLog != nil {
 		in, out := &in.ServiceLog, &out.ServiceLog
 		*out = new(bool)
@@ -10741,6 +10924,11 @@ func (in *PropertiesObservation) DeepCopyInto(out *PropertiesObservation) {
 	}
 	if in.SortBufferSize != nil {
 		in, out := &in.SortBufferSize, &out.SortBufferSize
+		*out = new(float64)
+		**out = **in
+	}
+	if in.TablespaceDefinitionCache != nil {
+		in, out := &in.TablespaceDefinitionCache, &out.TablespaceDefinitionCache
 		*out = new(float64)
 		**out = **in
 	}
@@ -10814,6 +11002,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.CollationServer != nil {
+		in, out := &in.CollationServer, &out.CollationServer
+		*out = new(string)
+		**out = **in
+	}
 	if in.ConnectTimeout != nil {
 		in, out := &in.ConnectTimeout, &out.ConnectTimeout
 		*out = new(float64)
@@ -10837,6 +11030,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 	if in.EqRangeIndexDiveLimit != nil {
 		in, out := &in.EqRangeIndexDiveLimit, &out.EqRangeIndexDiveLimit
 		*out = new(float64)
+		**out = **in
+	}
+	if in.EventScheduler != nil {
+		in, out := &in.EventScheduler, &out.EventScheduler
+		*out = new(string)
 		**out = **in
 	}
 	if in.GroupConcatMaxLen != nil {
@@ -10875,6 +11073,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.InnodbFtCacheSize != nil {
+		in, out := &in.InnodbFtCacheSize, &out.InnodbFtCacheSize
+		*out = new(float64)
+		**out = **in
+	}
 	if in.InnodbFtEnableStopword != nil {
 		in, out := &in.InnodbFtEnableStopword, &out.InnodbFtEnableStopword
 		*out = new(bool)
@@ -10903,6 +11106,16 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 	if in.InnodbFtServerStopwordTable != nil {
 		in, out := &in.InnodbFtServerStopwordTable, &out.InnodbFtServerStopwordTable
 		*out = new(string)
+		**out = **in
+	}
+	if in.InnodbFtSortPllDegree != nil {
+		in, out := &in.InnodbFtSortPllDegree, &out.InnodbFtSortPllDegree
+		*out = new(float64)
+		**out = **in
+	}
+	if in.InnodbFtTotalCacheSize != nil {
+		in, out := &in.InnodbFtTotalCacheSize, &out.InnodbFtTotalCacheSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbFtUserStopwordTable != nil {
@@ -10973,6 +11186,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 	if in.InnodbRollbackOnTimeout != nil {
 		in, out := &in.InnodbRollbackOnTimeout, &out.InnodbRollbackOnTimeout
 		*out = new(bool)
+		**out = **in
+	}
+	if in.InnodbSortBufferSize != nil {
+		in, out := &in.InnodbSortBufferSize, &out.InnodbSortBufferSize
+		*out = new(float64)
 		**out = **in
 	}
 	if in.InnodbThreadConcurrency != nil {
@@ -11110,6 +11328,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 		*out = new(bool)
 		**out = **in
 	}
+	if in.SchemaDefinitionCache != nil {
+		in, out := &in.SchemaDefinitionCache, &out.SchemaDefinitionCache
+		*out = new(float64)
+		**out = **in
+	}
 	if in.ServiceLog != nil {
 		in, out := &in.ServiceLog, &out.ServiceLog
 		*out = new(bool)
@@ -11122,6 +11345,11 @@ func (in *PropertiesParameters) DeepCopyInto(out *PropertiesParameters) {
 	}
 	if in.SortBufferSize != nil {
 		in, out := &in.SortBufferSize, &out.SortBufferSize
+		*out = new(float64)
+		**out = **in
+	}
+	if in.TablespaceDefinitionCache != nil {
+		in, out := &in.TablespaceDefinitionCache, &out.TablespaceDefinitionCache
 		*out = new(float64)
 		**out = **in
 	}

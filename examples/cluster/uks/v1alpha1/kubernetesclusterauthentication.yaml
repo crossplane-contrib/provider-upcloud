@@ -1,0 +1,68 @@
+apiVersion: uks.upcloud.com/v1alpha1
+kind: KubernetesClusterAuthentication
+metadata:
+  annotations:
+    meta.upbound.io/example-id: uks/v1alpha1/kubernetesclusterauthentication
+  labels:
+    testing.upbound.io/example-name: clusterauth-example
+  name: clusterauth-example
+spec:
+  forProvider:
+    clusterRef:
+      name: clusterauth-example-cluster
+    issuerUrl: https://accounts.example.com
+    audiences:
+      - example-client-id
+    claimMappings:
+      username:
+        claim: email
+        prefix: "oidc:"
+      groups:
+        claim: groups
+        prefix: "oidc:"
+    claimValidationRules:
+      - claim: hd
+        requiredValue: example.com
+  providerConfigRef:
+    name: default
+
+---
+apiVersion: uks.upcloud.com/v1alpha1
+kind: KubernetesCluster
+metadata:
+  annotations:
+    meta.upbound.io/example-id: uks/v1alpha1/kubernetesclusterauthentication
+  labels:
+    testing.upbound.io/example-name: clusterauth-example-cluster
+  name: clusterauth-example-cluster
+spec:
+  forProvider:
+    name: clusterauth-example-cluster
+    zone: fi-hel2
+    controlPlaneIpFilter:
+      - 0.0.0.0/0
+    networkSelector:
+      matchLabels:
+        testing.upbound.io/example-name: clusterauth-example-network
+  providerConfigRef:
+    name: default
+
+---
+apiVersion: network.upcloud.com/v1alpha1
+kind: Network
+metadata:
+  annotations:
+    meta.upbound.io/example-id: uks/v1alpha1/kubernetesclusterauthentication
+  labels:
+    testing.upbound.io/example-name: clusterauth-example-network
+  name: uks-clusterauth-${Rand.RFC1123Subdomain}
+spec:
+  forProvider:
+    name: uks-clusterauth-${Rand.RFC1123Subdomain}
+    zone: fi-hel2
+    ipNetwork:
+      address: 172.16.13.0/24
+      dhcp: true
+      family: IPv4
+  providerConfigRef:
+    name: default
